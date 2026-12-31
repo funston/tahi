@@ -1,0 +1,1360 @@
+{
+  "manifest": {
+    "benchmark": "Rule mining on held-out edges",
+    "dataset": "PyKEEN 1.11.1: umls, kinships, nations",
+    "dataset_sha256": "5bd6cd0f711fe24ab429408164eb68ea0664ea20a7f184348bc2747ca227328c",
+    "n_items": 1936,
+    "seed": 0,
+    "git_sha": "8b68fc3",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-31T19:10:06.980649+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "provider": "none",
+    "model": "none (no language model)",
+    "judge_model": "",
+    "encoder": "none",
+    "encoder_is_fallback": false,
+    "strict_mode": true,
+    "wall_clock_s": 68.41152661899997,
+    "llm_usage": {},
+    "notes": "Criteria: benchmarks/PREREGISTRATION_rule_mining.md"
+  },
+  "summary": [
+    {
+      "graph": "kinships",
+      "fraction": 0.05,
+      "n_train": 427,
+      "n_test_edges": 1074,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.06788739432935324,
+        "hits_at_10": 0.16371818746120423,
+        "mrr_by_seed": [
+          0.06763630904446383,
+          0.07064909645099746,
+          0.06537677749259843
+        ]
+      },
+      "rules": {
+        "mrr": 0.04681176220753748,
+        "hits_at_10": 0.04205462445685909,
+        "mrr_by_seed": [
+          0.045759149757481604,
+          0.05113372182217149,
+          0.04354241504295935
+        ]
+      },
+      "mrr_delta": -0.021075632121815763,
+      "mrr_delta_ci95": [
+        -0.02519464265591593,
+        -0.016811524068975067
+      ]
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.1,
+      "n_train": 854,
+      "n_test_edges": 1074,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.07620787370726331,
+        "hits_at_10": 0.16294227188081936,
+        "mrr_by_seed": [
+          0.07917911962641974,
+          0.0797744020999677,
+          0.06967009939540253
+        ]
+      },
+      "rules": {
+        "mrr": 0.10751347393201999,
+        "hits_at_10": 0.19382371198013656,
+        "mrr_by_seed": [
+          0.10916827944219483,
+          0.10865426994937123,
+          0.10471787240449397
+        ]
+      },
+      "mrr_delta": 0.03130560022475669,
+      "mrr_delta_ci95": [
+        0.025370184916920578,
+        0.03741878139734782
+      ]
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.25,
+      "n_train": 2136,
+      "n_test_edges": 1074,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.09126982720115402,
+        "hits_at_10": 0.20779019242706392,
+        "mrr_by_seed": [
+          0.0904300385700777,
+          0.09438615460856326,
+          0.08899328842482111
+        ]
+      },
+      "rules": {
+        "mrr": 0.31100415843167883,
+        "hits_at_10": 0.5563314711359404,
+        "mrr_by_seed": [
+          0.30250719172204965,
+          0.31281649879850826,
+          0.31768878477447865
+        ]
+      },
+      "mrr_delta": 0.21973433123052483,
+      "mrr_delta_ci95": [
+        0.20763028806947703,
+        0.2316577254592981
+      ]
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.5,
+      "n_train": 4272,
+      "n_test_edges": 1074,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.10017430378262378,
+        "hits_at_10": 0.22827436374922408,
+        "mrr_by_seed": [
+          0.09944719525239296,
+          0.10269230876023604,
+          0.09838340733524233
+        ]
+      },
+      "rules": {
+        "mrr": 0.47736182399636934,
+        "hits_at_10": 0.818746120422098,
+        "mrr_by_seed": [
+          0.4826392646940066,
+          0.4825208838620287,
+          0.4669253234330728
+        ]
+      },
+      "mrr_delta": 0.3771875202137455,
+      "mrr_delta_ci95": [
+        0.3636503255554217,
+        0.39025850542236745
+      ]
+    },
+    {
+      "graph": "kinships",
+      "fraction": 1.0,
+      "n_train": 8544,
+      "n_test_edges": 1074,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.10950292807447584,
+        "hits_at_10": 0.24906890130353818,
+        "mrr_by_seed": [
+          0.10950292807447586,
+          0.10950292807447586,
+          0.10950292807447586
+        ]
+      },
+      "rules": {
+        "mrr": 0.6414669532545766,
+        "hits_at_10": 0.9272191185599007,
+        "mrr_by_seed": [
+          0.6251331598283975,
+          0.6569205888042199,
+          0.6423471111311129
+        ]
+      },
+      "mrr_delta": 0.5319640251801009,
+      "mrr_delta_ci95": [
+        0.5148299373307519,
+        0.5487368596341466
+      ],
+      "derived": [
+        {
+          "n": 0,
+          "confirmed": 0
+        },
+        {
+          "n": 0,
+          "confirmed": 0
+        },
+        {
+          "n": 0,
+          "confirmed": 0
+        }
+      ]
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.05,
+      "n_train": 80,
+      "n_test_edges": 201,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.3847702123567379,
+        "hits_at_10": 1.0,
+        "mrr_by_seed": [
+          0.40433856131836815,
+          0.366704482774096,
+          0.3832675929777496
+        ]
+      },
+      "rules": {
+        "mrr": 0.28510561439665916,
+        "hits_at_10": 1.0,
+        "mrr_by_seed": [
+          0.29772317235003803,
+          0.2858906502563219,
+          0.27170302058361756
+        ]
+      },
+      "mrr_delta": -0.09966459796007875,
+      "mrr_delta_ci95": [
+        -0.11669103856355485,
+        -0.08285876562927356
+      ]
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.1,
+      "n_train": 159,
+      "n_test_edges": 201,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.4153900833592545,
+        "hits_at_10": 0.9966832504145937,
+        "mrr_by_seed": [
+          0.41605145962615575,
+          0.41618697480487604,
+          0.4139318156467318
+        ]
+      },
+      "rules": {
+        "mrr": 0.3631852292885363,
+        "hits_at_10": 1.0,
+        "mrr_by_seed": [
+          0.37714600336417714,
+          0.36785256130076144,
+          0.34455712320067017
+        ]
+      },
+      "mrr_delta": -0.05220485407071824,
+      "mrr_delta_ci95": [
+        -0.07333487870807077,
+        -0.030309994018184874
+      ]
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.25,
+      "n_train": 398,
+      "n_test_edges": 201,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.4808494308744857,
+        "hits_at_10": 0.9859038142620232,
+        "mrr_by_seed": [
+          0.4852828476684814,
+          0.4761963549964335,
+          0.481069089958542
+        ]
+      },
+      "rules": {
+        "mrr": 0.558190233284549,
+        "hits_at_10": 0.9859038142620232,
+        "mrr_by_seed": [
+          0.5397048213460699,
+          0.5385085160361257,
+          0.5963573624714514
+        ]
+      },
+      "mrr_delta": 0.07734080241006339,
+      "mrr_delta_ci95": [
+        0.05764396658393649,
+        0.09745303918754956
+      ]
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.5,
+      "n_train": 796,
+      "n_test_edges": 201,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.5213943689031943,
+        "hits_at_10": 0.972636815920398,
+        "mrr_by_seed": [
+          0.5279112838304463,
+          0.5078221000910873,
+          0.5284497227880494
+        ]
+      },
+      "rules": {
+        "mrr": 0.6543076697404249,
+        "hits_at_10": 0.9867330016583747,
+        "mrr_by_seed": [
+          0.6678563575040523,
+          0.6340728983727228,
+          0.6609937533444996
+        ]
+      },
+      "mrr_delta": 0.13291330083723057,
+      "mrr_delta_ci95": [
+        0.10778431650391893,
+        0.1578266635632439
+      ]
+    },
+    {
+      "graph": "nations",
+      "fraction": 1.0,
+      "n_train": 1592,
+      "n_test_edges": 201,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.5499328392459838,
+        "hits_at_10": 0.9701492537313433,
+        "mrr_by_seed": [
+          0.5499328392459838,
+          0.5499328392459838,
+          0.5499328392459838
+        ]
+      },
+      "rules": {
+        "mrr": 0.7766377395985535,
+        "hits_at_10": 0.9900497512437811,
+        "mrr_by_seed": [
+          0.8114277398481379,
+          0.7723857699384477,
+          0.7460997090090752
+        ]
+      },
+      "mrr_delta": 0.22670490035256985,
+      "mrr_delta_ci95": [
+        0.1902990808235922,
+        0.2641233430304417
+      ],
+      "derived": [
+        {
+          "n": 6,
+          "confirmed": 6
+        },
+        {
+          "n": 6,
+          "confirmed": 6
+        },
+        {
+          "n": 6,
+          "confirmed": 6
+        }
+      ]
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.05,
+      "n_train": 261,
+      "n_test_edges": 661,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.3102531944302795,
+        "hits_at_10": 0.45310136157337366,
+        "mrr_by_seed": [
+          0.33679584386851874,
+          0.28165315513208006,
+          0.3123105842902398
+        ]
+      },
+      "rules": {
+        "mrr": 0.1420008952741518,
+        "hits_at_10": 0.16515380736258195,
+        "mrr_by_seed": [
+          0.14085142803752498,
+          0.11508355047261883,
+          0.17006770731231163
+        ]
+      },
+      "mrr_delta": -0.16825229915612772,
+      "mrr_delta_ci95": [
+        -0.18311018004742063,
+        -0.15346421098341356
+      ]
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.1,
+      "n_train": 522,
+      "n_test_edges": 661,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.4208462970057499,
+        "hits_at_10": 0.6109430156328794,
+        "mrr_by_seed": [
+          0.45089137580496025,
+          0.4057857902016772,
+          0.40586172501061196
+        ]
+      },
+      "rules": {
+        "mrr": 0.3364851720064871,
+        "hits_at_10": 0.4659606656580938,
+        "mrr_by_seed": [
+          0.3307252140152474,
+          0.3277460347742989,
+          0.3509842672299149
+        ]
+      },
+      "mrr_delta": -0.08436112499926275,
+      "mrr_delta_ci95": [
+        -0.10171692833108623,
+        -0.06711647405141175
+      ]
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.25,
+      "n_train": 1304,
+      "n_test_edges": 661,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.5427194513577511,
+        "hits_at_10": 0.789712556732224,
+        "mrr_by_seed": [
+          0.5570290580961019,
+          0.5375658121056538,
+          0.5335634838714977
+        ]
+      },
+      "rules": {
+        "mrr": 0.6047318132679618,
+        "hits_at_10": 0.8164397377710539,
+        "mrr_by_seed": [
+          0.5971707975847216,
+          0.61904413435047,
+          0.5979805078686937
+        ]
+      },
+      "mrr_delta": 0.062012361910210624,
+      "mrr_delta_ci95": [
+        0.04470846224220217,
+        0.0799295482831817
+      ]
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.5,
+      "n_train": 2608,
+      "n_test_edges": 661,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.6055845305097634,
+        "hits_at_10": 0.8484619263741805,
+        "mrr_by_seed": [
+          0.6137186762228508,
+          0.6112332460207318,
+          0.5918016692857075
+        ]
+      },
+      "rules": {
+        "mrr": 0.7643962969173508,
+        "hits_at_10": 0.9364599092284418,
+        "mrr_by_seed": [
+          0.7759638822430482,
+          0.7654197671885384,
+          0.7518052413204659
+        ]
+      },
+      "mrr_delta": 0.1588117664075875,
+      "mrr_delta_ci95": [
+        0.14164917497356813,
+        0.1759589990254051
+      ]
+    },
+    {
+      "graph": "umls",
+      "fraction": 1.0,
+      "n_train": 5216,
+      "n_test_edges": 661,
+      "seeds": 3,
+      "frequency": {
+        "mrr": 0.6612019325366,
+        "hits_at_10": 0.8819969742813918,
+        "mrr_by_seed": [
+          0.6612019325366,
+          0.6612019325366,
+          0.6612019325366
+        ]
+      },
+      "rules": {
+        "mrr": 0.8765170779762432,
+        "hits_at_10": 0.9745335350479072,
+        "mrr_by_seed": [
+          0.878868113903279,
+          0.8685724374865754,
+          0.8821106825388751
+        ]
+      },
+      "mrr_delta": 0.21531514543964314,
+      "mrr_delta_ci95": [
+        0.19720045981118528,
+        0.23358040224887897
+      ],
+      "derived": [
+        {
+          "n": 65,
+          "confirmed": 65
+        },
+        {
+          "n": 117,
+          "confirmed": 111
+        },
+        {
+          "n": 74,
+          "confirmed": 74
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "graph": "umls",
+      "fraction": 0.05,
+      "seed": 0,
+      "n_train": 261,
+      "n_rules": 623,
+      "mining_s": 0.15
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.05,
+      "seed": 1,
+      "n_train": 261,
+      "n_rules": 614,
+      "mining_s": 0.15
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.05,
+      "seed": 2,
+      "n_train": 261,
+      "n_rules": 976,
+      "mining_s": 0.15
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.1,
+      "seed": 0,
+      "n_train": 522,
+      "n_rules": 4235,
+      "mining_s": 0.48
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.1,
+      "seed": 1,
+      "n_train": 522,
+      "n_rules": 4264,
+      "mining_s": 0.28
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.1,
+      "seed": 2,
+      "n_train": 522,
+      "n_rules": 4254,
+      "mining_s": 0.27
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.25,
+      "seed": 0,
+      "n_train": 1304,
+      "n_rules": 15907,
+      "mining_s": 0.6
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.25,
+      "seed": 1,
+      "n_train": 1304,
+      "n_rules": 16740,
+      "mining_s": 0.64
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.25,
+      "seed": 2,
+      "n_train": 1304,
+      "n_rules": 16079,
+      "mining_s": 0.65
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.5,
+      "seed": 0,
+      "n_train": 2608,
+      "n_rules": 26337,
+      "mining_s": 2.64
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.5,
+      "seed": 1,
+      "n_train": 2608,
+      "n_rules": 26613,
+      "mining_s": 1.66
+    },
+    {
+      "graph": "umls",
+      "fraction": 0.5,
+      "seed": 2,
+      "n_train": 2608,
+      "n_rules": 26339,
+      "mining_s": 1.39
+    },
+    {
+      "graph": "umls",
+      "fraction": 1.0,
+      "seed": 0,
+      "n_train": 5216,
+      "n_rules": 32113,
+      "mining_s": 5.82,
+      "derived": {
+        "n": 65,
+        "confirmed": 65
+      },
+      "axioms": [
+        {
+          "kind": "functional",
+          "relation": "ingredient_of",
+          "others": [],
+          "support": 22,
+          "trials": 22
+        }
+      ],
+      "top_rules": [
+        "isa(X, 'physical_object') <- isa(X, A), causes(A, 'pathologic_function')  [31/31]",
+        "isa(X, 'physical_object') <- isa(X, A), causes(A, B)  [31/31]",
+        "isa(X, 'physical_object') <- causes(X, A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), complicates(B, A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), location_of('cell_component', A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), location_of(B, A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), result_of('acquired_abnormality', A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), result_of('disease_or_syndrome', A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), result_of(A, 'diagnostic_procedure')  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), result_of(A, B)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), result_of(B, A)  [37/38]",
+        "causes(X, 'experimental_model_of_disease') <- causes(X, A), causes('biologically_active_substance', A)  [36/37]",
+        "isa(X, 'physical_object') <- causes(X, A), complicates('enzyme', A)  [36/37]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), assesses_effect_of('laboratory_procedure', A)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), assesses_effect_of(B, A)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), co-occurs_with(A, B)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), measurement_of(B, A)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), process_of(A, B)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), affects(A, 'alga')  [34/35]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), co-occurs_with(A, 'molecular_function')  [34/35]"
+      ]
+    },
+    {
+      "graph": "umls",
+      "fraction": 1.0,
+      "seed": 1,
+      "n_train": 5216,
+      "n_rules": 32208,
+      "mining_s": 3.47,
+      "derived": {
+        "n": 117,
+        "confirmed": 111
+      },
+      "axioms": [
+        {
+          "kind": "functional",
+          "relation": "ingredient_of",
+          "others": [],
+          "support": 22,
+          "trials": 22
+        }
+      ],
+      "top_rules": [
+        "isa(X, 'physical_object') <- causes(X, A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), causes(B, A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), causes('chemical_viewed_structurally', A)  [36/37]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), affects(B, A)  [36/37]",
+        "isa(X, 'physical_object') <- causes(X, 'experimental_model_of_disease')  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), manifestation_of('sign_or_symptom', A)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), manifestation_of(B, A)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), affects('neoplastic_process', A)  [34/35]",
+        "issue_in(X, 'occupation_or_discipline') <- isa(X, A), isa('organization', A)  [72/80]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X)  [44/47]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), affects(A, B)  [44/47]",
+        "issue_in(X, 'occupation_or_discipline') <- process_of('disease_or_syndrome', X)  [27/27]",
+        "issue_in(X, 'occupation_or_discipline') <- process_of(A, X)  [32/33]",
+        "issue_in(X, 'occupation_or_discipline') <- process_of(A, X), affects(B, A)  [32/33]",
+        "isa(X, 'physical_object') <- isa(X, A), isa('nucleic_acid_nucleoside_or_nucleotide', A)  [26/26]",
+        "causes(X, 'experimental_model_of_disease') <- causes(X, 'mental_or_behavioral_dysfunction')  [31/32]",
+        "issue_in(X, 'occupation_or_discipline') <- process_of(A, X), affects('diagnostic_procedure', A)  [31/32]",
+        "issue_in(X, 'occupation_or_discipline') <- process_of(A, X), evaluation_of('finding', A)  [31/32]",
+        "issue_in(X, 'occupation_or_discipline') <- process_of(A, X), evaluation_of(B, A)  [31/32]",
+        "issue_in(X, 'occupation_or_discipline') <- process_of(A, X), process_of(B, A)  [31/32]"
+      ]
+    },
+    {
+      "graph": "umls",
+      "fraction": 1.0,
+      "seed": 2,
+      "n_train": 5216,
+      "n_rules": 32109,
+      "mining_s": 3.79,
+      "derived": {
+        "n": 74,
+        "confirmed": 74
+      },
+      "axioms": [
+        {
+          "kind": "functional",
+          "relation": "ingredient_of",
+          "others": [],
+          "support": 22,
+          "trials": 22
+        }
+      ],
+      "top_rules": [
+        "isa(X, 'physical_object') <- causes(X, A), location_of(A, 'pathologic_function')  [33/33]",
+        "isa(X, 'physical_object') <- causes(X, A), location_of(A, B)  [33/33]",
+        "isa(X, 'physical_object') <- causes(X, A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), affects(A, 'organism')  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), affects(A, B)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), causes(B, A)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), result_of(A, 'environmental_effect_of_humans')  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), result_of(A, B)  [37/38]",
+        "isa(X, 'physical_object') <- causes(X, A), causes('biomedical_or_dental_material', A)  [36/37]",
+        "isa(X, 'physical_object') <- causes(X, 'pathologic_function')  [30/30]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), degree_of(B, A)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), process_of(B, A)  [35/36]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), manifestation_of(A, B)  [34/35]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), process_of('genetic_function', A)  [34/35]",
+        "issue_in(X, 'occupation_or_discipline') <- isa(X, A), isa('body_space_or_junction', A)  [72/80]",
+        "issue_in(X, 'occupation_or_discipline') <- isa(X, A), isa('patient_or_disabled_group', A)  [72/80]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X)  [44/47]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), causes(B, A)  [33/34]",
+        "issue_in(X, 'occupation_or_discipline') <- affects(A, X), degree_of('experimental_model_of_disease', A)  [32/33]",
+        "issue_in(X, 'occupation_or_discipline') <- process_of(A, X)  [32/33]"
+      ]
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.05,
+      "seed": 0,
+      "n_train": 427,
+      "n_rules": 473,
+      "mining_s": 0.25
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.05,
+      "seed": 1,
+      "n_train": 427,
+      "n_rules": 556,
+      "mining_s": 0.42
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.05,
+      "seed": 2,
+      "n_train": 427,
+      "n_rules": 610,
+      "mining_s": 0.41
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.1,
+      "seed": 0,
+      "n_train": 854,
+      "n_rules": 3066,
+      "mining_s": 0.69
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.1,
+      "seed": 1,
+      "n_train": 854,
+      "n_rules": 3382,
+      "mining_s": 1.02
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.1,
+      "seed": 2,
+      "n_train": 854,
+      "n_rules": 3317,
+      "mining_s": 0.69
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.25,
+      "seed": 0,
+      "n_train": 2136,
+      "n_rules": 14577,
+      "mining_s": 1.54
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.25,
+      "seed": 1,
+      "n_train": 2136,
+      "n_rules": 14488,
+      "mining_s": 1.31
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.25,
+      "seed": 2,
+      "n_train": 2136,
+      "n_rules": 14568,
+      "mining_s": 1.16
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.5,
+      "seed": 0,
+      "n_train": 4272,
+      "n_rules": 26606,
+      "mining_s": 2.31
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.5,
+      "seed": 1,
+      "n_train": 4272,
+      "n_rules": 26549,
+      "mining_s": 3.74
+    },
+    {
+      "graph": "kinships",
+      "fraction": 0.5,
+      "seed": 2,
+      "n_train": 4272,
+      "n_rules": 26397,
+      "mining_s": 2.14
+    },
+    {
+      "graph": "kinships",
+      "fraction": 1.0,
+      "seed": 0,
+      "n_train": 8544,
+      "n_rules": 34755,
+      "mining_s": 5.7,
+      "derived": {
+        "n": 0,
+        "confirmed": 0
+      },
+      "axioms": [],
+      "top_rules": [
+        "term11('person70', X) <- term11(X, A), term17(A, 'person97')  [18/19]",
+        "term15('person61', X) <- term6(X, 'person57')  [15/15]",
+        "term6(X, 'person76') <- term1(X, A), term7('person35', A)  [15/15]",
+        "term15(X, Y) <- term6(Y, X)  [281/370]",
+        "term15(X, Y) <- term5(Y, X)  [305/404]",
+        "term18(X, Y) <- term18(Y, X)  [344/460]",
+        "term15('person61', X) <- term15('person52', X)  [17/18]",
+        "term11('person70', X) <- term11(X, 'person40')  [14/14]",
+        "term11('person70', X) <- term16('person77', X)  [14/14]",
+        "term7(X, 'person65') <- term9(X, A), term16(A, 'person91')  [19/21]",
+        "term11('person70', X) <- term5(X, 'person5')  [13/13]",
+        "term15('person68', X) <- term13(X, A), term18('person13', A)  [13/13]",
+        "term11('person70', X) <- term16(A, X), term17(A, 'person55')  [15/16]",
+        "term15(X, 'person31') <- term15(X, 'person42')  [15/16]",
+        "term15(X, 'person31') <- term9(X, A), term16(A, 'person62')  [15/16]",
+        "term5(X, 'person12') <- term15(X, A), term11('person46', A)  [17/19]",
+        "term15('person3', X) <- term11(X, 'person83')  [12/12]",
+        "term15('person67', X) <- term12(X, 'person30')  [12/12]",
+        "term5(X, 'person19') <- term1('person6', X)  [12/12]",
+        "term6(X, 'person76') <- term8(X, 'person18')  [12/12]"
+      ]
+    },
+    {
+      "graph": "kinships",
+      "fraction": 1.0,
+      "seed": 1,
+      "n_train": 8544,
+      "n_rules": 34523,
+      "mining_s": 7.76,
+      "derived": {
+        "n": 0,
+        "confirmed": 0
+      },
+      "axioms": [],
+      "top_rules": [
+        "term15(X, Y) <- term6(Y, X)  [281/370]",
+        "term15(X, Y) <- term5(Y, X)  [305/404]",
+        "term18(X, Y) <- term18(Y, X)  [344/460]",
+        "term15(X, 'person38') <- term9(X, 'person5')  [14/14]",
+        "term15('person67', X) <- term16('person85', X)  [16/17]",
+        "term11('person70', X) <- term5(X, 'person5')  [13/13]",
+        "term15('person61', X) <- term11('person65', X)  [13/13]",
+        "term7(X, 'person65') <- term11(X, 'person46')  [13/13]",
+        "term15(X, 'person42') <- term15(X, 'person38')  [15/16]",
+        "term6(X, 'person76') <- term2(A, X), term15(A, 'person38')  [15/16]",
+        "term16('person85', X) <- term16('person50', X)  [12/12]",
+        "term4(X, 'person3') <- term4(X, A), term16(A, 'person66')  [12/12]",
+        "term0(X, Y) <- term0(Y, X)  [134/185]",
+        "term15(X, 'person99') <- term15(X, A), term20(A, 'person44')  [16/18]",
+        "term16('person56', X) <- term15(A, X), term4(A, 'person63')  [16/18]",
+        "term15('person61', X) <- term16(A, X), term11('person56', A)  [20/24]",
+        "term4(X, Y) <- term4(Y, X)  [274/393]",
+        "term15(X, 'person27') <- term1('person43', X)  [11/11]",
+        "term16('person91', X) <- term16('person42', X)  [11/11]",
+        "term18('person27', X) <- term18(X, A), term1(A, 'person68')  [11/11]"
+      ]
+    },
+    {
+      "graph": "kinships",
+      "fraction": 1.0,
+      "seed": 2,
+      "n_train": 8544,
+      "n_rules": 34742,
+      "mining_s": 9.17,
+      "derived": {
+        "n": 0,
+        "confirmed": 0
+      },
+      "axioms": [],
+      "top_rules": [
+        "term7(X, 'person65') <- term11(A, X), term13(A, 'person84')  [18/18]",
+        "term11('person70', X) <- term11(A, X), term8('person8', A)  [15/15]",
+        "term15(X, Y) <- term6(Y, X)  [281/370]",
+        "term15(X, Y) <- term5(Y, X)  [305/404]",
+        "term18(X, Y) <- term18(Y, X)  [344/460]",
+        "term11('person70', X) <- term9(X, 'person22')  [14/14]",
+        "term8(X, 'person7') <- term16('person10', X)  [13/13]",
+        "term15('person61', X) <- term15(A, X), term8('person36', A)  [20/23]",
+        "term11('person70', X) <- term11('person41', X)  [12/12]",
+        "term11('person70', X) <- term11(X, A), term15('person66', A)  [12/12]",
+        "term18(X, 'person11') <- term12(X, 'person2')  [12/12]",
+        "term6(X, 'person76') <- term4(X, 'person12')  [12/12]",
+        "term7('person83', X) <- term6(A, X), term6(A, 'person76')  [12/12]",
+        "term0(X, Y) <- term0(Y, X)  [134/185]",
+        "term11('person70', X) <- term6(X, A), term13('person85', A)  [19/22]",
+        "term11('person70', X) <- term6(X, A), term17(A, 'person17')  [19/22]",
+        "term16('person59', X) <- term16('person77', X)  [14/15]",
+        "term16(X, 'person26') <- term15(X, A), term4(A, 'person93')  [14/15]",
+        "term9(X, 'person5') <- term15(X, 'person38')  [14/15]",
+        "term11('person70', X) <- term15('person21', X)  [16/18]"
+      ]
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.05,
+      "seed": 0,
+      "n_train": 80,
+      "n_rules": 87,
+      "mining_s": 0.14
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.05,
+      "seed": 1,
+      "n_train": 80,
+      "n_rules": 40,
+      "mining_s": 0.15
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.05,
+      "seed": 2,
+      "n_train": 80,
+      "n_rules": 112,
+      "mining_s": 0.15
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.1,
+      "seed": 0,
+      "n_train": 159,
+      "n_rules": 1183,
+      "mining_s": 0.24
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.1,
+      "seed": 1,
+      "n_train": 159,
+      "n_rules": 925,
+      "mining_s": 0.28
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.1,
+      "seed": 2,
+      "n_train": 159,
+      "n_rules": 787,
+      "mining_s": 0.26
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.25,
+      "seed": 0,
+      "n_train": 398,
+      "n_rules": 7625,
+      "mining_s": 0.55
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.25,
+      "seed": 1,
+      "n_train": 398,
+      "n_rules": 6712,
+      "mining_s": 0.71
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.25,
+      "seed": 2,
+      "n_train": 398,
+      "n_rules": 7762,
+      "mining_s": 0.96
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.5,
+      "seed": 0,
+      "n_train": 796,
+      "n_rules": 18303,
+      "mining_s": 1.31
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.5,
+      "seed": 1,
+      "n_train": 796,
+      "n_rules": 17968,
+      "mining_s": 1.14
+    },
+    {
+      "graph": "nations",
+      "fraction": 0.5,
+      "seed": 2,
+      "n_train": 796,
+      "n_rules": 18370,
+      "mining_s": 0.85
+    },
+    {
+      "graph": "nations",
+      "fraction": 1.0,
+      "seed": 0,
+      "n_train": 1592,
+      "n_rules": 28181,
+      "mining_s": 2.18,
+      "derived": {
+        "n": 6,
+        "confirmed": 6
+      },
+      "axioms": [
+        {
+          "kind": "functional",
+          "relation": "dependent",
+          "others": [],
+          "support": 5,
+          "trials": 5
+        },
+        {
+          "kind": "functional",
+          "relation": "eemigrants",
+          "others": [],
+          "support": 9,
+          "trials": 9
+        },
+        {
+          "kind": "functional",
+          "relation": "emigrants3",
+          "others": [],
+          "support": 7,
+          "trials": 7
+        },
+        {
+          "kind": "functional",
+          "relation": "relemigrants",
+          "others": [],
+          "support": 5,
+          "trials": 5
+        },
+        {
+          "kind": "inverse",
+          "relation": "accusation",
+          "others": [
+            "violentactions"
+          ],
+          "support": 6,
+          "trials": 6
+        },
+        {
+          "kind": "inverse",
+          "relation": "relngo",
+          "others": [
+            "exportbooks"
+          ],
+          "support": 11,
+          "trials": 12
+        },
+        {
+          "kind": "inverse",
+          "relation": "relngo",
+          "others": [
+            "relexportbooks"
+          ],
+          "support": 11,
+          "trials": 12
+        },
+        {
+          "kind": "subproperty",
+          "relation": "negativebehavior",
+          "others": [
+            "violentactions"
+          ],
+          "support": 6,
+          "trials": 6
+        },
+        {
+          "kind": "subproperty",
+          "relation": "relintergovorgs",
+          "others": [
+            "dependent"
+          ],
+          "support": 5,
+          "trials": 5
+        }
+      ],
+      "top_rules": [
+        "conferences(X, Y) <- conferences(Y, X)  [52/58]",
+        "ngo(X, Y) <- ngo(Y, X)  [48/58]",
+        "commonbloc2(X, Y) <- commonbloc2(Y, X)  [38/45]",
+        "commonbloc1(X, Y) <- commonbloc1(Y, X)  [64/80]",
+        "intergovorgs(X, Y) <- intergovorgs(Y, X)  [54/67]",
+        "weightedunvote(X, Y) <- weightedunvote(Y, X)  [42/52]",
+        "treaties(X, Y) <- treaties(Y, X)  [36/44]",
+        "intergovorgs3(X, Y) <- ngo(Y, X)  [46/58]",
+        "intergovorgs(X, Y) <- ngoorgs3(A, X), exportbooks(Y, A)  [16/17]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(A, X), commonbloc0(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(A, X), intergovorgs(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(X, A), timesinceally(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc1(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc2(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc2(A, X), commonbloc1(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc2(X, A), relintergovorgs(A, B)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- embassy(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- embassy(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- ngoorgs3(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- reldiplomacy(A, X)  [13/13]"
+      ]
+    },
+    {
+      "graph": "nations",
+      "fraction": 1.0,
+      "seed": 1,
+      "n_train": 1592,
+      "n_rules": 28244,
+      "mining_s": 1.51,
+      "derived": {
+        "n": 6,
+        "confirmed": 6
+      },
+      "axioms": [
+        {
+          "kind": "functional",
+          "relation": "dependent",
+          "others": [],
+          "support": 5,
+          "trials": 5
+        },
+        {
+          "kind": "functional",
+          "relation": "eemigrants",
+          "others": [],
+          "support": 9,
+          "trials": 9
+        },
+        {
+          "kind": "functional",
+          "relation": "emigrants3",
+          "others": [],
+          "support": 7,
+          "trials": 7
+        },
+        {
+          "kind": "functional",
+          "relation": "relemigrants",
+          "others": [],
+          "support": 5,
+          "trials": 5
+        },
+        {
+          "kind": "inverse",
+          "relation": "intergovorgs",
+          "others": [
+            "relemigrants"
+          ],
+          "support": 5,
+          "trials": 5
+        },
+        {
+          "kind": "subproperty",
+          "relation": "negativebehavior",
+          "others": [
+            "violentactions"
+          ],
+          "support": 6,
+          "trials": 6
+        },
+        {
+          "kind": "subproperty",
+          "relation": "relintergovorgs",
+          "others": [
+            "relstudents"
+          ],
+          "support": 10,
+          "trials": 11
+        }
+      ],
+      "top_rules": [
+        "conferences(X, Y) <- conferences(Y, X)  [52/58]",
+        "unweightedunvote(X, Y) <- unweightedunvote(Y, X)  [34/38]",
+        "commonbloc2(X, Y) <- commonbloc2(Y, X)  [38/45]",
+        "commonbloc1(X, Y) <- commonbloc1(Y, X)  [64/80]",
+        "intergovorgs(X, Y) <- intergovorgs(Y, X)  [54/67]",
+        "weightedunvote(X, Y) <- weightedunvote(Y, X)  [42/52]",
+        "treaties(X, Y) <- treaties(Y, X)  [36/44]",
+        "intergovorgs3(X, Y) <- ngo(Y, X)  [46/58]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc1(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc1(A, X), tourism(A, B)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc1(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc1(X, A), conferences(A, B)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc1(X, A), unweightedunvote(A, B)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc2(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc2(A, X), independence(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- embassy(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- embassy(A, X), officialvisits(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- intergovorgs3(X, A)  [13/13]"
+      ]
+    },
+    {
+      "graph": "nations",
+      "fraction": 1.0,
+      "seed": 2,
+      "n_train": 1592,
+      "n_rules": 28472,
+      "mining_s": 1.77,
+      "derived": {
+        "n": 6,
+        "confirmed": 6
+      },
+      "axioms": [
+        {
+          "kind": "chain",
+          "relation": "relngo",
+          "others": [
+            "relngo",
+            "severdiplomatic"
+          ],
+          "support": 5,
+          "trials": 5
+        },
+        {
+          "kind": "functional",
+          "relation": "dependent",
+          "others": [],
+          "support": 5,
+          "trials": 5
+        },
+        {
+          "kind": "functional",
+          "relation": "eemigrants",
+          "others": [],
+          "support": 9,
+          "trials": 9
+        },
+        {
+          "kind": "functional",
+          "relation": "emigrants3",
+          "others": [],
+          "support": 7,
+          "trials": 7
+        },
+        {
+          "kind": "functional",
+          "relation": "relemigrants",
+          "others": [],
+          "support": 5,
+          "trials": 5
+        },
+        {
+          "kind": "inverse",
+          "relation": "intergovorgs3",
+          "others": [
+            "tourism3"
+          ],
+          "support": 11,
+          "trials": 12
+        },
+        {
+          "kind": "inverse",
+          "relation": "relngo",
+          "others": [
+            "relexportbooks"
+          ],
+          "support": 11,
+          "trials": 12
+        },
+        {
+          "kind": "subproperty",
+          "relation": "accusation",
+          "others": [
+            "violentactions"
+          ],
+          "support": 6,
+          "trials": 6
+        },
+        {
+          "kind": "subproperty",
+          "relation": "ngo",
+          "others": [
+            "tourism3"
+          ],
+          "support": 11,
+          "trials": 12
+        },
+        {
+          "kind": "subproperty",
+          "relation": "releconomicaid",
+          "others": [
+            "economicaid"
+          ],
+          "support": 9,
+          "trials": 10
+        }
+      ],
+      "top_rules": [
+        "conferences(X, Y) <- conferences(Y, X)  [52/58]",
+        "unweightedunvote(X, Y) <- unweightedunvote(Y, X)  [34/38]",
+        "ngo(X, Y) <- ngo(Y, X)  [48/58]",
+        "commonbloc2(X, Y) <- commonbloc2(Y, X)  [38/45]",
+        "commonbloc1(X, Y) <- commonbloc1(Y, X)  [64/80]",
+        "treaties(X, Y) <- treaties(Y, X)  [36/44]",
+        "intergovorgs3(X, Y) <- ngo(Y, X)  [46/58]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(A, X), militaryalliance(A, B)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(A, X), ngoorgs3(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- blockpositionindex(X, A), tourism3(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc1(A, X), ngoorgs3(B, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc1(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc2(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- commonbloc2(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- embassy(A, X)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- embassy(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- ngoorgs3(X, A)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- reldiplomacy(A, X), independence(A, B)  [13/13]",
+        "relintergovorgs(X, 'netherlands') <- relexports(X, A)  [13/13]"
+      ]
+    }
+  ]
+}

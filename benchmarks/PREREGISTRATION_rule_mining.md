@@ -44,3 +44,46 @@ Each graph is reported separately. A failure is reported as a failure.
 
 There is no language in it, so it says nothing about answering questions. There is no
 neural baseline, so it does not show that rules need less data than an embedding model.
+
+---
+
+# Results: run 2026-12-31
+
+Artifact: `benchmarks/results/rule_mining.json`, from commit `8b68fc3`. MRR on test edges,
+mean of three seeds, with the paired 95% interval on the difference.
+
+| graph | training edges | frequency | rules | difference |
+|---|---:|---:|---:|---:|
+| UMLS | 261 (5%) | 0.310 | 0.142 | −0.168 [−0.183, −0.153] |
+| UMLS | 522 (10%) | 0.421 | 0.336 | −0.084 [−0.102, −0.067] |
+| UMLS | 1,304 (25%) | 0.543 | 0.605 | +0.062 [+0.045, +0.080] |
+| UMLS | 2,608 (50%) | 0.606 | 0.764 | +0.159 [+0.142, +0.176] |
+| UMLS | 5,216 (100%) | 0.661 | 0.877 | +0.215 [+0.197, +0.234] |
+| Kinships | 427 (5%) | 0.068 | 0.047 | −0.021 [−0.025, −0.017] |
+| Kinships | 854 (10%) | 0.076 | 0.108 | +0.031 [+0.025, +0.037] |
+| Kinships | 2,136 (25%) | 0.091 | 0.311 | +0.220 [+0.208, +0.232] |
+| Kinships | 4,272 (50%) | 0.100 | 0.477 | +0.377 [+0.364, +0.390] |
+| Kinships | 8,544 (100%) | 0.110 | 0.641 | +0.532 [+0.515, +0.549] |
+| Nations | 80 (5%) | 0.385 | 0.285 | −0.100 [−0.117, −0.083] |
+| Nations | 159 (10%) | 0.415 | 0.363 | −0.052 [−0.073, −0.030] |
+| Nations | 398 (25%) | 0.481 | 0.558 | +0.077 [+0.058, +0.097] |
+| Nations | 796 (50%) | 0.521 | 0.654 | +0.133 [+0.108, +0.158] |
+| Nations | 1,592 (100%) | 0.550 | 0.777 | +0.227 [+0.190, +0.264] |
+
+## Verdict against the criteria as written
+
+1. **Rules carry signal: met on all three graphs.**
+2. **They carry it with little data: failed on two of three.** At 10% of training the rules
+   beat frequency on Kinships and lose to it on UMLS and Nations. At 5% they lose on all
+   three. Mining rules needs enough edges for a pattern to repeat.
+3. **The confidence can be trusted: met on UMLS, barely tested elsewhere.** UMLS derived
+   65, 117 and 74 edges across the seeds, and 65, 111 and 74 were in the held-out data.
+   Nations derived 6 per seed, all correct, which is too few to conclude from. Kinships
+   derived none at 0.8, so the criterion is untested there and is not counted as met.
+
+## Two cautions on the learned ontology
+
+- Some axioms are coincidences. On Nations the miner reports that `exportbooks` is an
+  inverse of `relngo`, on 11 of 12 cases. A person has to review the draft.
+- A relation that really is symmetric can fall short of the 0.9 cut-off when the graph is
+  missing edges. The one UMLS axiom reported in seed 0 is a functional relation.
