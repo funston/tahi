@@ -95,3 +95,38 @@ model text, and the paper says so.
 
 - Any run with `strict_mode` off, a fallback LLM call or a fallback encoder.
 - Any change to the sample after looking at per-item results.
+
+## Results
+
+### Stage 0, first run (`results/reasoning_stage0.json`, commit a64165e)
+
+One check failed. The parser read 67.2% (closed world) and 67.9% (open world) of
+`birds-electricity` sentences against the 99% mark, because it did not know the
+irregular verb *have* or the phrasal verb *runs through*. Every other check passed.
+
+### Stage 0, rerun after the fix (`results/reasoning_stage0_v2.json`)
+
+The fix was written after seeing the failing test sentences, so the rerun's
+`birds-electricity` number is not held out. Nothing else changed.
+
+| Check | Result | Pass |
+| --- | --- | --- |
+| Executor on gold representations, every depth, CWA and OWA | 100% in every cell (about 260,000 questions) | yes |
+| Proofs verified (first 200,000 checked) | 200,000 of 200,000 | yes |
+| Broken proofs rejected | 15,860 of 15,860 (4 kinds of change) | yes |
+| Parser, templated `depth-*` sets | 100% | yes |
+| Parser, `birds-electricity` | 99.2% CWA, 99.2% OWA (not held out) | yes |
+| Parser, `NatLang` (human paraphrase) | 1.2% of theory sentences; no theory fully parsed | reported only |
+| Parser, `depth-3ext-NatLang` | 87% of theory sentences; 83% of theories fully parsed | reported only |
+| PrOntoQA-OOD ProofsOnly, query proved from text | 1,400 of 1,400; every step is in the gold chain | yes |
+| Edited twins, both items right | 1,000 of 1,000 pairs | yes |
+
+Context size on 310 sampled ProofWriter OWA depth-5 questions: all premises average
+121.8 words, the retrieved premises 91.8, and the derived answer with proof 40.8.
+
+**What this does and does not show.** The executor and verifier are correct on these
+sets, and the templated parser is close to exact. None of this involves a language
+model, and an exact solver is expected to be exact on templated logic. The NatLang
+result is the important caveat: on human-written text tahi's parser is useless, so on
+that text the reasoning part depends entirely on the model writing the logic (arm 4b).
+Stage 1 has not been run.

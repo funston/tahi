@@ -112,6 +112,48 @@ On held-out edges from three small public graphs, the mined rules beat a frequen
 at full training size. With only 10% of the edges they lost to it on two of the three.
 Results and limits: [benchmarks/PREREGISTRATION_rule_mining.md](benchmarks/PREREGISTRATION_rule_mining.md).
 
+## A separate reasoning part
+
+`tahi.coprocessor` does inference exactly and returns a proof that can be checked step
+by step. It keeps a working state for each request, and a language model (or a test
+harness) works on it through a small set of operations: `retrieve`, `bind`, `infer`,
+`search`, `verify`, `commit`, `edit` and `encode`.
+
+```python
+from tahi.coprocessor import Coprocessor, Parser
+
+parser = Parser()
+parsed = parser.theory("Max is a wumpus. Every wumpus is a tumpus. Tumpuses are not red.",
+                       extra=["Max is red."])
+cop = Coprocessor()
+state = cop.open("request-1")
+state.nouns = parser.nouns
+cop.load(state, parsed.theory, {item: s for s, item in parsed.by_sentence.items()})
+answer = cop.search(state, parser.query("Max is red."))
+cop.commit(state, answer)           # refuses an answer whose proof does not verify
+print(cop.encode(state, answer))    # Answer: False. Proof: ...
+```
+
+It handles open-world theories (an answer can be Unknown) and closed-world theories
+with negation as failure. The parser only covers the ProofWriter and PrOntoQA
+templates; a sentence it does not recognise is reported, not guessed.
+
+**What has been measured.** Without any language model, on the ProofWriter test files
+and PrOntoQA-OOD (`benchmarks/results/reasoning_stage0_v2.json`):
+
+- Given ProofWriter's own logical forms, it answers every question correctly at every
+  depth, in both closed and open world.
+- 200,000 of its proofs were checked and all verified. Every one of 15,860 deliberately
+  broken proofs was rejected.
+- Its parser reads 100% of the templated `depth-*` sentences, 99.2% of `birds-electricity`
+  (after a fix made on seeing that set, so not held out), and 1% of the human paraphrases
+  in `NatLang`.
+
+This shows the reasoning part is correct on these sets. It says nothing yet about
+whether it helps a language model. That is the five-arm test in
+`benchmarks/PREREGISTRATION_reasoning_arms.md`, run with `scripts/run_reasoning_arms.py
+stage1` on a machine that serves a model.
+
 ## Documentation
 
 - [Results and honest assessment](POC.md)
