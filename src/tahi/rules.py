@@ -1,9 +1,58 @@
 from .models import CognitiveState, Hypothesis
 
 
+class LearnedRules:
+    """Rules mined from a world model, ready for `RuleEngine` to apply.
+
+    Holds an index of the graph as it was when this object was built. Build a new
+    one after the graph changes.
+    """
+
+    def __init__(self, world_model, rules=None, *, min_confidence: float = 0.8,
+                 max_derived: int = 10, **miner_options):
+        from .graph.rule_miner import TripleIndex
+
+        self.rules = world_model.learn_rules(**miner_options) if rules is None else rules
+        self.index = TripleIndex((s, r, d) for s, r, d, _attrs in world_model.edges)
+        self.labels = {n: attrs.get("label", n) for n, attrs in world_model.nodes.items()}
+        self.min_confidence = min_confidence
+        self.max_derived = max_derived
+
+    def derive(self, node_ids):
+        edges = self.rules.derive(self.index, node_ids, min_confidence=self.min_confidence)
+        return edges[: self.max_derived]
+
+
 class RuleEngine:
     """The RuleEngine applies domain-specific and cross-domain logic to the active CognitiveState.
-    It transforms raw retrievals and planner goals into explicit constraints and hypotheses."""
+    It transforms raw retrievals and planner goals into explicit constraints and hypotheses.
+
+    Pass `learned` to also apply rules mined from the graph."""
+
+    def __init__(self, learned: LearnedRules | None = None):
+        self.learned = learned
+
+    def _apply_learned(self, state: CognitiveState) -> None:
+        """Add predicted edges as hypotheses, never as relations.
+
+        `state.relations` holds what the graph asserts. A prediction placed there
+        would look the same as a stored fact to everything downstream.
+        """
+        labels = self.learned.labels
+        for edge in self.learned.derive([entity.id for entity in state.entities]):
+            source = labels.get(edge.source, edge.source)
+            target = labels.get(edge.target, edge.target)
+            reference = f"rule:learned:{edge.rule}"
+            state.hypotheses.append(
+                Hypothesis(
+                    text=f"Predicted, not stored in the graph: {source} {edge.relation} {target}.",
+                    confidence=edge.confidence,
+                    evidence=[reference],
+                    kind="learned_rule",
+                )
+            )
+            state.add_provenance("rules", reference, "Applied a rule mined from the graph.",
+                                 confidence=edge.confidence)
 
     def apply(self, state: CognitiveState) -> CognitiveState:
         labels = {entity.label.lower() for entity in state.entities}
@@ -107,5 +156,8 @@ class RuleEngine:
                     "Intersected lives_in(Antarctica) with eats(fish) to answer the toy domain query.",
                     confidence=0.95,
                 )
+
+        if self.learned is not None:
+            self._apply_learned(state)
 
         return state

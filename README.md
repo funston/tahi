@@ -88,6 +88,30 @@ Run a constrained scientific demo:
 PYTHONPATH=src python examples/mass_spec_demo.py --mode spectrum --case-id demo_glucose_sodium
 ```
 
+## Learning rules from the graph
+
+Tahi can mine rules from a graph's own edges instead of having them written by hand. The
+method follows AnyBURL: sample paths, generalise them into rules, and score each rule
+against the whole graph. It needs no language model and no training.
+
+```python
+from tahi import TahiRuntime, WorldModel
+from tahi.graph.ontology import learn_ontology
+from tahi.rules import LearnedRules, RuleEngine
+
+world = WorldModel.load_json("my_graph.json")
+rules = world.learn_rules()                    # confidence and counts on every rule
+ontology = learn_ontology(world, rules)        # a draft ontology for a person to review
+runtime = TahiRuntime(world, rules=RuleEngine(learned=LearnedRules(world, rules)))
+```
+
+Edges the rules predict appear as hypotheses with a confidence. They are never added to the
+graph, so the validators do not treat them as facts.
+
+On held-out edges from three small public graphs, the mined rules beat a frequency baseline
+at full training size. With only 10% of the edges they lost to it on two of the three.
+Results and limits: [benchmarks/PREREGISTRATION_rule_mining.md](benchmarks/PREREGISTRATION_rule_mining.md).
+
 ## Documentation
 
 - [Results and honest assessment](POC.md)
