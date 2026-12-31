@@ -67,6 +67,12 @@ class WorldModel:
         if self.use_kuzu and self._kuzu_store is not None:
             self._kuzu_store.add_edges([edge])
 
+    def learn_rules(self, **miner_options):
+        """Mine rules from this graph's edges. See `tahi.graph.rule_miner`."""
+        from .graph.rule_miner import RuleMiner
+
+        return RuleMiner(**miner_options).mine((s, r, d) for s, r, d, _attrs in self.edges)
+
     def _build_adjacency(self) -> None:
         """Index edges by endpoint. O(1) lookup instead of O(E) scan.
 
