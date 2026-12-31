@@ -1,0 +1,1369 @@
+{
+  "manifest": {
+    "benchmark": "reasoning_stage0",
+    "dataset": "proofwriter+prontoqa_ood+twins",
+    "dataset_sha256": "88090f11e4924d39729dae02ec22b3c3abb7081f95525f009a55137e3054faeb",
+    "n_items": 839759,
+    "seed": 0,
+    "git_sha": "b52260f",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-31T23:07:32.729234+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "provider": "",
+    "model": "",
+    "judge_model": "",
+    "encoder": "",
+    "encoder_is_fallback": false,
+    "strict_mode": true,
+    "wall_clock_s": 88.38988852500916,
+    "llm_usage": {},
+    "notes": "No language model and no encoder are used in stage 0."
+  },
+  "executor_on_gold": {
+    "CWA/depth-0": {
+      "0": {
+        "n": 16658,
+        "correct": 16658
+      },
+      "1": {
+        "n": 2872,
+        "correct": 2872
+      },
+      "2": {
+        "n": 364,
+        "correct": 364
+      },
+      "3": {
+        "n": 72,
+        "correct": 72
+      },
+      "4": {
+        "n": 23,
+        "correct": 23
+      },
+      "5": {
+        "n": 4,
+        "correct": 4
+      },
+      "6": {
+        "n": 3,
+        "correct": 3
+      },
+      "7": {
+        "n": 2,
+        "correct": 2
+      }
+    },
+    "CWA/depth-1": {
+      "0": {
+        "n": 11626,
+        "correct": 11626
+      },
+      "1": {
+        "n": 8111,
+        "correct": 8111
+      },
+      "2": {
+        "n": 378,
+        "correct": 378
+      },
+      "3": {
+        "n": 78,
+        "correct": 78
+      },
+      "4": {
+        "n": 33,
+        "correct": 33
+      },
+      "5": {
+        "n": 2,
+        "correct": 2
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      }
+    },
+    "CWA/depth-2": {
+      "0": {
+        "n": 9511,
+        "correct": 9511
+      },
+      "1": {
+        "n": 5964,
+        "correct": 5964
+      },
+      "2": {
+        "n": 4169,
+        "correct": 4169
+      },
+      "3": {
+        "n": 142,
+        "correct": 142
+      },
+      "4": {
+        "n": 46,
+        "correct": 46
+      },
+      "5": {
+        "n": 7,
+        "correct": 7
+      },
+      "6": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "CWA/depth-3": {
+      "0": {
+        "n": 8191,
+        "correct": 8191
+      },
+      "1": {
+        "n": 5204,
+        "correct": 5204
+      },
+      "2": {
+        "n": 3588,
+        "correct": 3588
+      },
+      "3": {
+        "n": 3127,
+        "correct": 3127
+      },
+      "4": {
+        "n": 87,
+        "correct": 87
+      },
+      "5": {
+        "n": 28,
+        "correct": 28
+      },
+      "6": {
+        "n": 3,
+        "correct": 3
+      }
+    },
+    "CWA/depth-3ext": {
+      "0": {
+        "n": 12000,
+        "correct": 12000
+      },
+      "1": {
+        "n": 6895,
+        "correct": 6895
+      },
+      "2": {
+        "n": 4092,
+        "correct": 4092
+      },
+      "3": {
+        "n": 3150,
+        "correct": 3150
+      },
+      "4": {
+        "n": 101,
+        "correct": 101
+      },
+      "5": {
+        "n": 28,
+        "correct": 28
+      },
+      "6": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "CWA/depth-5": {
+      "0": {
+        "n": 6125,
+        "correct": 6125
+      },
+      "1": {
+        "n": 4315,
+        "correct": 4315
+      },
+      "2": {
+        "n": 2897,
+        "correct": 2897
+      },
+      "3": {
+        "n": 2467,
+        "correct": 2467
+      },
+      "4": {
+        "n": 2192,
+        "correct": 2192
+      },
+      "5": {
+        "n": 2047,
+        "correct": 2047
+      },
+      "6": {
+        "n": 15,
+        "correct": 15
+      }
+    },
+    "CWA/birds-electricity": {
+      "0": {
+        "n": 2812,
+        "correct": 2812
+      },
+      "1": {
+        "n": 1340,
+        "correct": 1340
+      },
+      "2": {
+        "n": 668,
+        "correct": 668
+      },
+      "3": {
+        "n": 258,
+        "correct": 258
+      },
+      "4": {
+        "n": 192,
+        "correct": 192
+      }
+    },
+    "OWA/depth-0": {
+      "0": {
+        "n": 16740,
+        "correct": 16740
+      },
+      "1": {
+        "n": 2915,
+        "correct": 2915
+      },
+      "2": {
+        "n": 290,
+        "correct": 290
+      },
+      "3": {
+        "n": 62,
+        "correct": 62
+      },
+      "4": {
+        "n": 13,
+        "correct": 13
+      },
+      "5": {
+        "n": 1,
+        "correct": 1
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      },
+      "7": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "OWA/depth-1": {
+      "0": {
+        "n": 11691,
+        "correct": 11691
+      },
+      "1": {
+        "n": 8108,
+        "correct": 8108
+      },
+      "2": {
+        "n": 335,
+        "correct": 335
+      },
+      "3": {
+        "n": 55,
+        "correct": 55
+      },
+      "4": {
+        "n": 18,
+        "correct": 18
+      },
+      "5": {
+        "n": 1,
+        "correct": 1
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      }
+    },
+    "OWA/depth-2": {
+      "0": {
+        "n": 9502,
+        "correct": 9502
+      },
+      "1": {
+        "n": 6079,
+        "correct": 6079
+      },
+      "2": {
+        "n": 4079,
+        "correct": 4079
+      },
+      "3": {
+        "n": 133,
+        "correct": 133
+      },
+      "4": {
+        "n": 40,
+        "correct": 40
+      },
+      "5": {
+        "n": 6,
+        "correct": 6
+      },
+      "6": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "OWA/depth-3": {
+      "0": {
+        "n": 8333,
+        "correct": 8333
+      },
+      "1": {
+        "n": 5374,
+        "correct": 5374
+      },
+      "2": {
+        "n": 3508,
+        "correct": 3508
+      },
+      "3": {
+        "n": 3044,
+        "correct": 3044
+      },
+      "4": {
+        "n": 70,
+        "correct": 70
+      },
+      "5": {
+        "n": 15,
+        "correct": 15
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      }
+    },
+    "OWA/depth-3ext": {
+      "0": {
+        "n": 12155,
+        "correct": 12155
+      },
+      "1": {
+        "n": 7049,
+        "correct": 7049
+      },
+      "2": {
+        "n": 3998,
+        "correct": 3998
+      },
+      "3": {
+        "n": 3074,
+        "correct": 3074
+      },
+      "4": {
+        "n": 74,
+        "correct": 74
+      },
+      "5": {
+        "n": 17,
+        "correct": 17
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      },
+      "7": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "OWA/depth-5": {
+      "0": {
+        "n": 6194,
+        "correct": 6194
+      },
+      "1": {
+        "n": 4527,
+        "correct": 4527
+      },
+      "2": {
+        "n": 2879,
+        "correct": 2879
+      },
+      "3": {
+        "n": 2364,
+        "correct": 2364
+      },
+      "4": {
+        "n": 2097,
+        "correct": 2097
+      },
+      "5": {
+        "n": 1959,
+        "correct": 1959
+      },
+      "6": {
+        "n": 9,
+        "correct": 9
+      },
+      "7": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "OWA/birds-electricity": {
+      "0": {
+        "n": 4928,
+        "correct": 4928
+      },
+      "1": {
+        "n": 312,
+        "correct": 312
+      },
+      "2": {
+        "n": 18,
+        "correct": 18
+      },
+      "3": {
+        "n": 12,
+        "correct": 12
+      }
+    }
+  },
+  "parser": {
+    "CWA/depth-0": {
+      "sentences": 86690,
+      "exact": 86690,
+      "theory_text_sentences": 66692,
+      "theory_text_parsed": 66692,
+      "theories": 5397,
+      "theories_fully_parsed": 5397
+    },
+    "CWA/depth-1": {
+      "sentences": 52809,
+      "exact": 52809,
+      "theory_text_sentences": 32579,
+      "theory_text_parsed": 32579,
+      "theories": 2613,
+      "theories_fully_parsed": 2613
+    },
+    "CWA/depth-2": {
+      "sentences": 44063,
+      "exact": 44063,
+      "theory_text_sentences": 24223,
+      "theory_text_parsed": 24223,
+      "theories": 1815,
+      "theories_fully_parsed": 1815
+    },
+    "CWA/depth-3": {
+      "sentences": 41466,
+      "exact": 41466,
+      "theory_text_sentences": 21238,
+      "theory_text_parsed": 21238,
+      "theories": 1430,
+      "theories_fully_parsed": 1430
+    },
+    "CWA/depth-3ext": {
+      "sentences": 59708,
+      "exact": 59708,
+      "theory_text_sentences": 33438,
+      "theory_text_parsed": 33438,
+      "theories": 2413,
+      "theories_fully_parsed": 2413
+    },
+    "CWA/depth-5": {
+      "sentences": 39051,
+      "exact": 39051,
+      "theory_text_sentences": 18993,
+      "theory_text_parsed": 18993,
+      "theories": 985,
+      "theories_fully_parsed": 985
+    },
+    "CWA/birds-electricity": {
+      "sentences": 7115,
+      "exact": 4781,
+      "theory_text_sentences": 1845,
+      "theory_text_parsed": 1844,
+      "theories": 140,
+      "theories_fully_parsed": 139
+    },
+    "CWA/NatLang": {
+      "sentences": 15830,
+      "exact": 15830,
+      "theory_text_sentences": 5097,
+      "theory_text_parsed": 63,
+      "theories": 482,
+      "theories_fully_parsed": 0
+    },
+    "CWA/depth-3ext-NatLang": {
+      "sentences": 75538,
+      "exact": 75538,
+      "theory_text_sentences": 38535,
+      "theory_text_parsed": 33501,
+      "theories": 2895,
+      "theories_fully_parsed": 2413
+    },
+    "OWA/depth-0": {
+      "sentences": 86322,
+      "exact": 86322,
+      "theory_text_sentences": 66298,
+      "theory_text_parsed": 66298,
+      "theories": 5389,
+      "theories_fully_parsed": 5389
+    },
+    "OWA/depth-1": {
+      "sentences": 52548,
+      "exact": 52548,
+      "theory_text_sentences": 32338,
+      "theory_text_parsed": 32338,
+      "theories": 2607,
+      "theories_fully_parsed": 2607
+    },
+    "OWA/depth-2": {
+      "sentences": 44031,
+      "exact": 44031,
+      "theory_text_sentences": 24191,
+      "theory_text_parsed": 24191,
+      "theories": 1794,
+      "theories_fully_parsed": 1794
+    },
+    "OWA/depth-3": {
+      "sentences": 40386,
+      "exact": 40386,
+      "theory_text_sentences": 20040,
+      "theory_text_parsed": 20040,
+      "theories": 1405,
+      "theories_fully_parsed": 1405
+    },
+    "OWA/depth-3ext": {
+      "sentences": 58686,
+      "exact": 58686,
+      "theory_text_sentences": 32316,
+      "theory_text_parsed": 32316,
+      "theories": 2384,
+      "theories_fully_parsed": 2384
+    },
+    "OWA/depth-5": {
+      "sentences": 37879,
+      "exact": 37879,
+      "theory_text_sentences": 17849,
+      "theory_text_parsed": 17849,
+      "theories": 948,
+      "theories_fully_parsed": 948
+    },
+    "OWA/birds-electricity": {
+      "sentences": 7291,
+      "exact": 4952,
+      "theory_text_sentences": 2021,
+      "theory_text_parsed": 2018,
+      "theories": 140,
+      "theories_fully_parsed": 139
+    },
+    "OWA/NatLang": {
+      "sentences": 15830,
+      "exact": 15830,
+      "theory_text_sentences": 5097,
+      "theory_text_parsed": 63,
+      "theories": 482,
+      "theories_fully_parsed": 0
+    },
+    "OWA/depth-3ext-NatLang": {
+      "sentences": 74516,
+      "exact": 74516,
+      "theory_text_sentences": 37413,
+      "theory_text_parsed": 32379,
+      "theories": 2866,
+      "theories_fully_parsed": 2384
+    }
+  },
+  "end_to_end_text": {
+    "CWA/depth-0": {
+      "0": {
+        "n": 16658,
+        "correct": 16658
+      },
+      "1": {
+        "n": 2872,
+        "correct": 2872
+      },
+      "2": {
+        "n": 364,
+        "correct": 364
+      },
+      "3": {
+        "n": 72,
+        "correct": 72
+      },
+      "4": {
+        "n": 23,
+        "correct": 23
+      },
+      "5": {
+        "n": 4,
+        "correct": 4
+      },
+      "6": {
+        "n": 3,
+        "correct": 3
+      },
+      "7": {
+        "n": 2,
+        "correct": 2
+      }
+    },
+    "CWA/depth-1": {
+      "0": {
+        "n": 11626,
+        "correct": 11626
+      },
+      "1": {
+        "n": 8111,
+        "correct": 8111
+      },
+      "2": {
+        "n": 378,
+        "correct": 378
+      },
+      "3": {
+        "n": 78,
+        "correct": 78
+      },
+      "4": {
+        "n": 33,
+        "correct": 33
+      },
+      "5": {
+        "n": 2,
+        "correct": 2
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      }
+    },
+    "CWA/depth-2": {
+      "0": {
+        "n": 9511,
+        "correct": 9511
+      },
+      "1": {
+        "n": 5964,
+        "correct": 5964
+      },
+      "2": {
+        "n": 4169,
+        "correct": 4169
+      },
+      "3": {
+        "n": 142,
+        "correct": 142
+      },
+      "4": {
+        "n": 46,
+        "correct": 46
+      },
+      "5": {
+        "n": 7,
+        "correct": 7
+      },
+      "6": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "CWA/depth-3": {
+      "0": {
+        "n": 8191,
+        "correct": 8191
+      },
+      "1": {
+        "n": 5204,
+        "correct": 5204
+      },
+      "2": {
+        "n": 3588,
+        "correct": 3588
+      },
+      "3": {
+        "n": 3127,
+        "correct": 3127
+      },
+      "4": {
+        "n": 87,
+        "correct": 87
+      },
+      "5": {
+        "n": 28,
+        "correct": 28
+      },
+      "6": {
+        "n": 3,
+        "correct": 3
+      }
+    },
+    "CWA/depth-3ext": {
+      "0": {
+        "n": 12000,
+        "correct": 12000
+      },
+      "1": {
+        "n": 6895,
+        "correct": 6895
+      },
+      "2": {
+        "n": 4092,
+        "correct": 4092
+      },
+      "3": {
+        "n": 3150,
+        "correct": 3150
+      },
+      "4": {
+        "n": 101,
+        "correct": 101
+      },
+      "5": {
+        "n": 28,
+        "correct": 28
+      },
+      "6": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "CWA/depth-5": {
+      "0": {
+        "n": 6125,
+        "correct": 6125
+      },
+      "1": {
+        "n": 4315,
+        "correct": 4315
+      },
+      "2": {
+        "n": 2897,
+        "correct": 2897
+      },
+      "3": {
+        "n": 2467,
+        "correct": 2467
+      },
+      "4": {
+        "n": 2192,
+        "correct": 2192
+      },
+      "5": {
+        "n": 2047,
+        "correct": 2047
+      },
+      "6": {
+        "n": 15,
+        "correct": 15
+      }
+    },
+    "CWA/birds-electricity": {
+      "0": {
+        "n": 2812,
+        "correct": 2528
+      },
+      "1": {
+        "n": 1340,
+        "correct": 1096
+      },
+      "2": {
+        "n": 668,
+        "correct": 532
+      },
+      "3": {
+        "n": 258,
+        "correct": 156
+      },
+      "4": {
+        "n": 192,
+        "correct": 192
+      }
+    },
+    "CWA/NatLang": {
+      "0": {
+        "n": 2968,
+        "correct": 0
+      },
+      "1": {
+        "n": 2406,
+        "correct": 0
+      },
+      "2": {
+        "n": 1443,
+        "correct": 0
+      },
+      "3": {
+        "n": 1036,
+        "correct": 0
+      },
+      "4": {
+        "n": 142,
+        "correct": 0
+      },
+      "5": {
+        "n": 13,
+        "correct": 0
+      }
+    },
+    "CWA/depth-3ext-NatLang": {
+      "0": {
+        "n": 14968,
+        "correct": 12000
+      },
+      "1": {
+        "n": 9301,
+        "correct": 6895
+      },
+      "2": {
+        "n": 5535,
+        "correct": 4092
+      },
+      "3": {
+        "n": 4186,
+        "correct": 3150
+      },
+      "4": {
+        "n": 243,
+        "correct": 101
+      },
+      "5": {
+        "n": 41,
+        "correct": 28
+      },
+      "6": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "OWA/depth-0": {
+      "0": {
+        "n": 16740,
+        "correct": 16740
+      },
+      "1": {
+        "n": 2915,
+        "correct": 2915
+      },
+      "2": {
+        "n": 290,
+        "correct": 290
+      },
+      "3": {
+        "n": 62,
+        "correct": 62
+      },
+      "4": {
+        "n": 13,
+        "correct": 13
+      },
+      "5": {
+        "n": 1,
+        "correct": 1
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      },
+      "7": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "OWA/depth-1": {
+      "0": {
+        "n": 11691,
+        "correct": 11691
+      },
+      "1": {
+        "n": 8108,
+        "correct": 8108
+      },
+      "2": {
+        "n": 335,
+        "correct": 335
+      },
+      "3": {
+        "n": 55,
+        "correct": 55
+      },
+      "4": {
+        "n": 18,
+        "correct": 18
+      },
+      "5": {
+        "n": 1,
+        "correct": 1
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      }
+    },
+    "OWA/depth-2": {
+      "0": {
+        "n": 9502,
+        "correct": 9502
+      },
+      "1": {
+        "n": 6079,
+        "correct": 6079
+      },
+      "2": {
+        "n": 4079,
+        "correct": 4079
+      },
+      "3": {
+        "n": 133,
+        "correct": 133
+      },
+      "4": {
+        "n": 40,
+        "correct": 40
+      },
+      "5": {
+        "n": 6,
+        "correct": 6
+      },
+      "6": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "OWA/depth-3": {
+      "0": {
+        "n": 8333,
+        "correct": 8333
+      },
+      "1": {
+        "n": 5374,
+        "correct": 5374
+      },
+      "2": {
+        "n": 3508,
+        "correct": 3508
+      },
+      "3": {
+        "n": 3044,
+        "correct": 3044
+      },
+      "4": {
+        "n": 70,
+        "correct": 70
+      },
+      "5": {
+        "n": 15,
+        "correct": 15
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      }
+    },
+    "OWA/depth-3ext": {
+      "0": {
+        "n": 12155,
+        "correct": 12155
+      },
+      "1": {
+        "n": 7049,
+        "correct": 7049
+      },
+      "2": {
+        "n": 3998,
+        "correct": 3998
+      },
+      "3": {
+        "n": 3074,
+        "correct": 3074
+      },
+      "4": {
+        "n": 74,
+        "correct": 74
+      },
+      "5": {
+        "n": 17,
+        "correct": 17
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      },
+      "7": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "OWA/depth-5": {
+      "0": {
+        "n": 6194,
+        "correct": 6194
+      },
+      "1": {
+        "n": 4527,
+        "correct": 4527
+      },
+      "2": {
+        "n": 2879,
+        "correct": 2879
+      },
+      "3": {
+        "n": 2364,
+        "correct": 2364
+      },
+      "4": {
+        "n": 2097,
+        "correct": 2097
+      },
+      "5": {
+        "n": 1959,
+        "correct": 1959
+      },
+      "6": {
+        "n": 9,
+        "correct": 9
+      },
+      "7": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "OWA/birds-electricity": {
+      "0": {
+        "n": 4928,
+        "correct": 4225
+      },
+      "1": {
+        "n": 312,
+        "correct": 300
+      },
+      "2": {
+        "n": 18,
+        "correct": 12
+      },
+      "3": {
+        "n": 12,
+        "correct": 12
+      }
+    },
+    "OWA/NatLang": {
+      "0": {
+        "n": 2968,
+        "correct": 0
+      },
+      "1": {
+        "n": 2406,
+        "correct": 0
+      },
+      "2": {
+        "n": 1443,
+        "correct": 0
+      },
+      "3": {
+        "n": 1036,
+        "correct": 0
+      },
+      "4": {
+        "n": 142,
+        "correct": 0
+      },
+      "5": {
+        "n": 13,
+        "correct": 0
+      }
+    },
+    "OWA/depth-3ext-NatLang": {
+      "0": {
+        "n": 15123,
+        "correct": 12155
+      },
+      "1": {
+        "n": 9455,
+        "correct": 7049
+      },
+      "2": {
+        "n": 5441,
+        "correct": 3998
+      },
+      "3": {
+        "n": 4110,
+        "correct": 3074
+      },
+      "4": {
+        "n": 216,
+        "correct": 74
+      },
+      "5": {
+        "n": 30,
+        "correct": 17
+      },
+      "6": {
+        "n": 2,
+        "correct": 2
+      },
+      "7": {
+        "n": 1,
+        "correct": 1
+      }
+    }
+  },
+  "mutations": {
+    "premise_not_given": 3992,
+    "premise_swapped": 3830,
+    "rule_swapped": 3962,
+    "conclusion_changed": 4076
+  },
+  "rejected": {
+    "premise_not_given": 3992,
+    "premise_swapped": 3830,
+    "rule_swapped": 3962,
+    "conclusion_changed": 4076
+  },
+  "prontoqa": {
+    "1hop_ProofsOnly_2testhops_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "1hop_ProofsOnly_3testhops_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "1hop_ProofsOnly_4testhops_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "1hop_ProofsOnly_5testhops_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "1hop_ProofsOnly_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "2hop_ProofsOnly_4shot_3testhops_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "2hop_ProofsOnly_4shot_4testhops_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "2hop_ProofsOnly_4shot_5testhops_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "2hop_ProofsOnly_4shot_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "2hop_ProofsOnly_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "2hop_ProofsOnly_testrandom_irrelevantdistractor_testdistractor_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "2hop_ProofsOnly_testrandom_nodistractor_testdistractor_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "3hop_ProofsOnly_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    },
+    "4hop_ProofsOnly_random_noadj.json": {
+      "n": 100,
+      "parsed": 100,
+      "proved": 100,
+      "verified": 100,
+      "steps_in_gold_chain": 100
+    }
+  },
+  "twins": {
+    "1": {
+      "pairs": 200,
+      "both_right": 200
+    },
+    "2": {
+      "pairs": 200,
+      "both_right": 200
+    },
+    "3": {
+      "pairs": 200,
+      "both_right": 200
+    },
+    "4": {
+      "pairs": 200,
+      "both_right": 200
+    },
+    "5": {
+      "pairs": 200,
+      "both_right": 200
+    }
+  },
+  "context_words": {
+    "all_premises": 121.8,
+    "retrieved_premises": 91.8,
+    "derived_text": 40.8,
+    "n": 310
+  },
+  "proofs_verified": {
+    "checked": 200000,
+    "failed": 0
+  },
+  "data_sha256": {
+    "CWA/depth-0/meta-test.jsonl": "0a9bd8abd1f6225ebfc80ab65bbae740dc0be067350ffae3f28ff653ccb38024",
+    "CWA/depth-1/meta-test.jsonl": "5231ce3383e948c9484f366170c10d6d159cd11373659f7935bac8d9bdbd5006",
+    "CWA/depth-2/meta-test.jsonl": "3f218cf6363fa021dadefc9013a837137cf2f2ff3d640089d768a8fdfba97380",
+    "CWA/depth-3/meta-test.jsonl": "b2c82fbf7e2daa25993ef850c78d6f15a238de9db926226f88488b83890976be",
+    "CWA/depth-3ext/meta-test.jsonl": "08d97a036fbff221ac262446c8d4e55d04f0ccd8700362fc63fefeb5b87e5bb9",
+    "CWA/depth-5/meta-test.jsonl": "6dd28311742605bc06c282fa26f4fe11dfe4fba785da8a5c8931e3afe142e5c8",
+    "CWA/birds-electricity/meta-test.jsonl": "889121951e0a0eaded4c851b79413b624c8e19f81be460cee2dc5f391e984fd2",
+    "CWA/NatLang/meta-test.jsonl": "ff4481981a1c33292bd5bb714ed47f320ce6ec100ce358991b5c19b2435c354e",
+    "CWA/depth-3ext-NatLang/meta-test.jsonl": "34044d6468fce2753da40f50b3f501166265798784d47cfcf61b4dcd1a5ee3bd",
+    "OWA/depth-0/meta-test.jsonl": "9e1e6e1ef079a7b5f6477a9c5f318860112ca4331659ee6e0d402d29c2e22198",
+    "OWA/depth-1/meta-test.jsonl": "380bad7c88f5b02ad91b06fbaa4c47a1ea6fe02d6c7841c5bc41f5623a680bab",
+    "OWA/depth-2/meta-test.jsonl": "579016c5b2aa7f4716ca82a40fe15c50bb5c42ddfa345c3fb307aeba9c01b9f7",
+    "OWA/depth-3/meta-test.jsonl": "bec7afffdb4662ce61859acdf397edba12e3ae7bfad1c12ade1629a8bf3b39d6",
+    "OWA/depth-3ext/meta-test.jsonl": "ccd91af99bb2e123ce808e1dea86423b0a4400cee2c12fe6f3f12cd76bd45f4d",
+    "OWA/depth-5/meta-test.jsonl": "c09fad796aaf546d6fcbfc77ecf91f935ffed3c936c2b0e96f4aa57211fad842",
+    "OWA/birds-electricity/meta-test.jsonl": "e34a864231444ee342cfddb1faeb299bc88e03ed66182ca47cd6a864ac1ba42f",
+    "OWA/NatLang/meta-test.jsonl": "2be19f980e9ccde1ff26e7a0787b61f0c85264a400cad501866df575accade2b",
+    "OWA/depth-3ext-NatLang/meta-test.jsonl": "372705df976dd56c0c3d1b2bcb3619800d6adb0ab872b569b623bfe518648e84",
+    "1hop_ProofsOnly_2testhops_random_noadj.json": "1514fca3d989abcb472f1b0186e5d03af4570b0803c10ba5fbd27575251c62e8",
+    "1hop_ProofsOnly_3testhops_random_noadj.json": "8c931c90bcf562cf5d1590532862f18827d42c084e1b651596fbba3d56244a62",
+    "1hop_ProofsOnly_4testhops_random_noadj.json": "77803d90b2c45db10b240ae84ee7980e511783ead48f9ce02bd4d0259b793316",
+    "1hop_ProofsOnly_5testhops_random_noadj.json": "ee3d93d79fe2e24d2ce2f3d9f41416ba4585b6d5d0c345228075c54bb58fafa2",
+    "1hop_ProofsOnly_random_noadj.json": "bbe6f728b3c2cf5bf369de9da71eaf00dd0308a9c7bea0ba539624acd10d95ca",
+    "2hop_ProofsOnly_4shot_3testhops_random_noadj.json": "e4fb6a09d1d156b97c1ad7c18d5d3ac7356df3d42c401c89d4d401e9b775b83c",
+    "2hop_ProofsOnly_4shot_4testhops_random_noadj.json": "ee34aaf3939e603a20de91d809f38544d5f71b0acfcc7485d14dda54a32f0ed0",
+    "2hop_ProofsOnly_4shot_5testhops_random_noadj.json": "ea823b3a3a71c272d9e1f48a5be0ef1ad52d6f1b3c07b398f72939c5ada30488",
+    "2hop_ProofsOnly_4shot_random_noadj.json": "b9f5780088ecdcd0b4c784c625be310eb704694bd3913d1536dc3cfcba91a722",
+    "2hop_ProofsOnly_random_noadj.json": "54ade8b28edc0105fe5e5c91a59039452d1856690551b5354d371d24a6ffa303",
+    "2hop_ProofsOnly_testrandom_irrelevantdistractor_testdistractor_noadj.json": "c79b9fc951fe22b95ac4019d220e20dabea40338e6ede027897d9d9848165393",
+    "2hop_ProofsOnly_testrandom_nodistractor_testdistractor_noadj.json": "e36066cb7ca9976f5062d57d07cc3d4aff227cb0f9756e86264332542edea719",
+    "3hop_ProofsOnly_random_noadj.json": "c04191b9e781e0033008bb6bc8c80c3ba3738bc21ab277711f1f87ac5556764b",
+    "4hop_ProofsOnly_random_noadj.json": "c0d447ddb03198d838104d706e2389a90c33f9e15924c75336efae476046f7f7"
+  },
+  "checks": {
+    "executor_on_gold_min_depth_cell": {
+      "value": 1.0,
+      "pass": true
+    },
+    "proofs_verify": {
+      "value": {
+        "checked": 200000,
+        "failed": 0
+      },
+      "pass": true
+    },
+    "mutations_rejected": {
+      "value": {
+        "premise_not_given": "3992/3992",
+        "premise_swapped": "3830/3830",
+        "rule_swapped": "3962/3962",
+        "conclusion_changed": "4076/4076"
+      },
+      "pass": true
+    },
+    "parser_templated_each_set": {
+      "value": {
+        "CWA/depth-0": 1.0,
+        "CWA/depth-1": 1.0,
+        "CWA/depth-2": 1.0,
+        "CWA/depth-3": 1.0,
+        "CWA/depth-3ext": 1.0,
+        "CWA/depth-5": 1.0,
+        "CWA/birds-electricity": 0.6719606465214336,
+        "OWA/depth-0": 1.0,
+        "OWA/depth-1": 1.0,
+        "OWA/depth-2": 1.0,
+        "OWA/depth-3": 1.0,
+        "OWA/depth-3ext": 1.0,
+        "OWA/depth-5": 1.0,
+        "OWA/birds-electricity": 0.6791935262652585
+      },
+      "pass": false
+    },
+    "parser_natlang": {
+      "value": {
+        "CWA/NatLang": {
+          "theory_sentences_parsed": 0.012360211889346674,
+          "theories_fully_parsed": 0.0
+        },
+        "CWA/depth-3ext-NatLang": {
+          "theory_sentences_parsed": 0.8693655118723239,
+          "theories_fully_parsed": 0.8335060449050087
+        },
+        "OWA/NatLang": {
+          "theory_sentences_parsed": 0.012360211889346674,
+          "theories_fully_parsed": 0.0
+        },
+        "OWA/depth-3ext-NatLang": {
+          "theory_sentences_parsed": 0.8654478389864486,
+          "theories_fully_parsed": 0.8318213538032101
+        }
+      },
+      "pass": "reported only"
+    },
+    "prontoqa_proved": {
+      "value": 1.0,
+      "pass": true
+    },
+    "twins_both_right": {
+      "value": 1.0,
+      "pass": true
+    }
+  }
+}
