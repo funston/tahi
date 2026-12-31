@@ -33,8 +33,18 @@ class ParseError(ValueError):
     pass
 
 
+_IRREGULAR = {"have": "has", "has": "has", "do": "does", "does": "does"}
+_PARTICLES = {"through", "into", "in", "on", "to", "with", "at", "for", "about", "over"}
+
+
 def _verb_3sg(word: str) -> str:
-    """One spelling per verb: ``visit``, ``visits`` -> ``visits``; ``chase`` -> ``chases``."""
+    """One spelling per verb: ``visit``, ``visits`` -> ``visits``; ``chase`` -> ``chases``;
+    ``have`` -> ``has``; ``run through`` -> ``runs through``."""
+    if " " in word:
+        first, rest = word.split(" ", 1)
+        return f"{_verb_3sg(first)} {rest}"
+    if word in _IRREGULAR:
+        return _IRREGULAR[word]
     if word.endswith("es") and re.search(r"(s|sh|ch|x|z)es$", word):
         stem = word[:-2]
     elif word.endswith("s"):
@@ -91,7 +101,10 @@ class Parser:
             words = self._words(s)
             for i, w in enumerate(words[:-1]):
                 if words[i + 1] == "the" and w not in _STOP and w not in ("if", "then"):
-                    self.verbs.add(_verb_3sg(w))
+                    if w in _PARTICLES and i > 0 and words[i - 1] not in _STOP:
+                        self.verbs.add(_verb_3sg(words[i - 1]))
+                    else:
+                        self.verbs.add(_verb_3sg(w))
                 if w in ("a", "an"):
                     self.nouns.add(words[i + 1])
             if words and words[0] in _QUANTIFIERS and len(words) > 1:
@@ -273,6 +286,8 @@ class Parser:
             head, tail = tail[1], tail[2:] if len(tail) > 1 else []
             if not head:
                 raise ParseError(f"no verb in {s!r}")
+        if len(tail) > 1 and tail[0] in _PARTICLES:
+            head, tail = f"{head} {tail[0]}", tail[1:]
         verb = _verb_3sg(head)
         obj, after = self._subject(tail) if tail else (None, [])
         if obj is None or after:

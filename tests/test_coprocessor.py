@@ -277,3 +277,18 @@ def test_cot_step_check():
     assert m.cot_steps_valid("Max is a tumpus. Max is red. Answer: True", q, tahi) is True
     assert m.cot_steps_valid("Max is red. Answer: True", q, tahi) is False  # skipped a step
     assert m.cot_steps_valid("I think so. Answer: True", q, tahi) is None
+
+
+def test_irregular_and_phrasal_verbs_match_proofwriter():
+    p = Parser()
+    pt = p.theory("The circuit has the switch. If the current runs through the circuit and the "
+                  "circuit has the bell then the bell is ringing. If the circuit does not have "
+                  "the switch then the circuit is dead.", world="closed")
+    assert pt.complete, pt.failures
+    reps = [
+        '("circuit" "has" "switch" "+")',
+        '((("current" "runs through" "circuit" "+") ("circuit" "has" "bell" "+")) -> ("bell" "is" "ringing" "+"))',
+        '((("circuit" "has" "switch" "~")) -> ("circuit" "is" "dead" "+"))',
+    ]
+    for sentence, rep in zip(pt.sentences, reps, strict=True):
+        assert same(pt.by_sentence[sentence], from_representation(rep))
