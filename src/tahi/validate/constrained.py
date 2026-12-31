@@ -36,14 +36,12 @@ import torch
 from transformers import LogitsProcessor
 
 
-@dataclass
+@dataclass(frozen=True)
 class DecodeState:
-    """Where the decoder is inside the allowed-answer automaton."""
+    """One way to read the tokens so far: whole names, then the start of another."""
 
-    used: set[int]
-    n_emitted: int
-    path: list[int]
-    complete: bool
+    used: frozenset[int]
+    path: tuple[int, ...]
 
 
 class GraphConstrainedLogits(LogitsProcessor):
@@ -54,6 +52,11 @@ class GraphConstrainedLogits(LogitsProcessor):
     from the generated tokens each step rather than tracked incrementally --
     slower, but immune to the desync bugs that make this class of code produce
     silently wrong constraints.
+
+    The tokens so far can have more than one reading: after `name`, the model may
+    have finished `name` or be part-way through `nameSpace`. Every reading is kept
+    until the next token settles it. Committing to one made the longer name
+    unreachable.
     """
 
     def __init__(self, tokenizer, allowed_names: Sequence[str], *,
@@ -64,8 +67,8 @@ class GraphConstrainedLogits(LogitsProcessor):
         self.prompt_len = prompt_len
         self.eos = eos_token_id
         self.min_items = min_items
-        self.max_items = max_items or len(allowed_names)
-        self.names = list(allowed_names)
+        self.names = list(dict.fromkeys(allowed_names))
+        self.max_items = max_items or len(self.names)
 
         enc = lambda s: tokenizer(s, add_special_tokens=False)["input_ids"]  # noqa: E731
         # A name tokenizes differently at the start of a reply than after a
@@ -75,49 +78,37 @@ class GraphConstrainedLogits(LogitsProcessor):
         self.blocked_steps = 0
         self.total_steps = 0
 
-    def _state(self, gen_ids: list[int]) -> DecodeState:
-        used: set[int] = set()
-        n = 0
-        i = 0
-        while i < len(gen_ids):
-            pool = self.first if n == 0 else self.rest
-            # Longest match first, so `IL1` cannot shadow `IL1B`.
-            order = sorted(
-                (idx for idx in range(len(pool)) if idx not in used),
-                key=lambda k: -len(pool[k]),
-            )
-            hit = None
-            for idx in order:
-                seq = pool[idx]
-                if gen_ids[i:i + len(seq)] == seq:
-                    hit = idx
-                    break
-            if hit is None:
-                return DecodeState(used, n, gen_ids[i:], False)
-            used.add(hit)
-            n += 1
-            i += len(self.rest[hit]) if n > 1 else len(self.first[hit])
-        return DecodeState(used, n, [], n >= len(self.names))
+    def _readings(self, gen_ids: list[int]) -> list[DecodeState]:
+        """Every way to split `gen_ids` into whole allowed names plus a remainder."""
+        readings: list[DecodeState] = []
+        frontier: set[tuple[int, frozenset[int]]] = {(0, frozenset())}
+        seen = set(frontier)
+        while frontier:
+            at, used = frontier.pop()
+            readings.append(DecodeState(used, tuple(gen_ids[at:])))
+            pool = self.rest if used else self.first
+            for idx, seq in enumerate(pool):
+                if idx in used or not seq or gen_ids[at:at + len(seq)] != seq:
+                    continue
+                nxt = (at + len(seq), used | {idx})
+                if nxt not in seen:
+                    seen.add(nxt)
+                    frontier.add(nxt)
+        return readings
 
     def allowed_tokens(self, gen_ids: list[int]) -> set[int]:
-        st = self._state(gen_ids)
-        pool = self.first if st.n_emitted == 0 else self.rest
         allowed: set[int] = set()
-
-        if st.n_emitted < self.max_items:
-            plen = len(st.path)
-            for idx, seq in enumerate(pool):
-                if idx in st.used or plen >= len(seq):
-                    continue
-                if seq[:plen] == st.path:
+        for state in self._readings(gen_ids):
+            # EOS only at an entity boundary, never mid-name.
+            if not state.path and len(state.used) >= self.min_items:
+                allowed.add(self.eos)
+            if len(state.used) >= self.max_items:
+                continue
+            plen = len(state.path)
+            for idx, seq in enumerate(self.rest if state.used else self.first):
+                if idx not in state.used and plen < len(seq) and tuple(seq[:plen]) == state.path:
                     allowed.add(seq[plen])
-
-        # EOS only at an entity boundary, never mid-name.
-        if not st.path and st.n_emitted >= self.min_items:
-            allowed.add(self.eos)
-        if not allowed:
-            allowed.add(self.eos)
-        return allowed
+        return allowed or {self.eos}
 
     def __call__(self, input_ids: torch.LongTensor,
                  scores: torch.FloatTensor) -> torch.FloatTensor:

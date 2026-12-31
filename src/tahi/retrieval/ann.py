@@ -1,6 +1,7 @@
 import hashlib
 import os
 import re
+import warnings
 
 import numpy as np
 
@@ -21,7 +22,6 @@ def get_encoder(model_name: str = "all-MiniLM-L6-v2") -> "Encoder":
     if model_name not in _ENCODER_CACHE:
         encoder_backend = (
             os.environ.get("TAHI_ENCODER_BACKEND")
-            or os.environ.get("TAHI_ENCODER_BACKEND")
             or "sentence-transformer"
         ).strip().lower()
         if encoder_backend != "sentence-transformer":
@@ -29,7 +29,19 @@ def get_encoder(model_name: str = "all-MiniLM-L6-v2") -> "Encoder":
         else:
             try:
                 _ENCODER_CACHE[model_name] = STEncoder(model_name)
-            except Exception:
+            except Exception as exc:
+                detail = (
+                    f"embedding model {model_name!r} could not be loaded "
+                    f"({type(exc).__name__}: {str(exc)[:200]})"
+                )
+                if os.environ.get("TAHI_STRICT", "").strip().lower() in ("1", "true", "yes"):
+                    raise RuntimeError(f"{detail}, and TAHI_STRICT is set") from exc
+                warnings.warn(
+                    f"{detail}. Using a token-hash encoder, so retrieval will match shared "
+                    "words, not meaning. Set TAHI_STRICT=1 to make this an error.",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
                 _ENCODER_CACHE[model_name] = HashedTokenEncoder()
     return _ENCODER_CACHE[model_name]
 

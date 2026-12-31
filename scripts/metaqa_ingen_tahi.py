@@ -59,25 +59,9 @@ Answer:"""
 
 def chain_endpoints(g: MetaQAGraph, seeds: list[str], chain: list[str],
                     cap: int) -> list[str]:
-    """Endpoints of paths whose relation sequence is exactly `chain`.
-
-    Uses MetaQAGraph.walk -- TAHI's traversal, not a local reimplementation.
-    `walk` filters by relation *set*, so the ordered chain is enforced here by
-    comparing each returned path's relation sequence.
-    """
-    want = tuple(chain)
-    out, seen = [], set()
-    for s in seeds:
-        for p in g.walk(s, len(chain), allowed_relations=set(chain)):
-            if p.hops != len(chain):
-                continue
-            if tuple(r for r, _n, _b in p.steps) != want:
-                continue
-            if p.endpoint in seen or p.endpoint in seeds:
-                continue
-            seen.add(p.endpoint)
-            out.append(p.endpoint)
-    return sorted(out)[:cap]
+    """Endpoints of paths whose relation sequence is exactly `chain`, minus the seeds."""
+    found = {end for s in seeds for end in g.follow(s, chain)}
+    return sorted(found - set(seeds))[:cap]
 
 
 def main() -> int:

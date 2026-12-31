@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -131,6 +131,24 @@ class MetaQAGraph:
                     nxt.append((nb, new_steps, visited | {nb}))
             frontier = nxt
         return results
+
+    def follow(self, start: str, chain: Sequence[str]) -> list[str]:
+        """Every endpoint of a path from `start` whose relations are `chain`, in order.
+
+        Use this, not `walk`, when the order matters. `walk` keeps one path per
+        endpoint and depth, so filtering its results by order afterwards drops an
+        endpoint whenever a differently ordered path happened to reach it first.
+        Like `walk`, it follows edges both ways and never revisits a node.
+        """
+        frontier = {(start, frozenset([start]))}
+        for want in chain:
+            frontier = {
+                (nb, visited | {nb})
+                for node, visited in frontier
+                for rel, nb, _back in self.neighbours(node)
+                if rel == want and nb not in visited
+            }
+        return sorted({node for node, _visited in frontier})
 
     def answers_at_hop(self, start: str, hops: int, *,
                        target_kind: str | None = None) -> list[str]:

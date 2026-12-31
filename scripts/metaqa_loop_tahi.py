@@ -4,7 +4,7 @@ Post-generation graph correction on MetaQA 3-hop, using src/tahi.
 
     prompt -> LLM -> answer
       -> derive a 3-relation chain from the question
-      -> tahi.graph.metaqa_graph.MetaQAGraph.walk() for the supported set
+      -> tahi.graph.metaqa_graph.MetaQAGraph.follow() for the supported set
       -> diff the answer against it
       -> hand back only what is provably wrong, ask again
       -> repeat until stable or max rounds
@@ -81,23 +81,9 @@ Reply with ONLY the option number."""
 
 
 def chain_endpoints(g: MetaQAGraph, seeds, chain, cap=100000) -> list[str]:
-    """Endpoints of paths whose relation sequence is exactly `chain`.
-
-    MetaQAGraph.walk filters by relation set; the ordered chain is enforced by
-    comparing each path's relation sequence.
-    """
-    want = tuple(chain)
-    seedset = set(seeds)
-    out, seen = [], set()
-    for s in seeds:
-        for p in g.walk(s, len(chain), allowed_relations=set(chain)):
-            if p.hops != len(chain) or tuple(r for r, _n, _b in p.steps) != want:
-                continue
-            if p.endpoint in seen or p.endpoint in seedset:
-                continue
-            seen.add(p.endpoint)
-            out.append(p.endpoint)
-    return sorted(out)[:cap]
+    """Endpoints of paths whose relation sequence is exactly `chain`, minus the seeds."""
+    found = {end for s in seeds for end in g.follow(s, chain)}
+    return sorted(found - set(seeds))[:cap]
 
 
 def lm_entities(kb_path: str) -> set[str]:
@@ -352,7 +338,7 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
         "n": n, "seed": args.seed, "model": args.model,
-        "implementation": "src/tahi -- MetaQAGraph.walk",
+        "implementation": "src/tahi -- MetaQAGraph.follow",
         "chain_source": "enumerate" if args.enumerate else "few_shot_examples",
         "accuracy": {"plain_llm": acc("plain_status"), "rag": acc("rag_status"),
                      "tahi_one_pass": acc("round1_status"), "tahi": acc("loop_status")},
