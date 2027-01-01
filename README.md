@@ -6,6 +6,8 @@ It is built around a simple premise: specialized knowledge work should not requi
 
 Version: `0.1.0`
 
+Website: <https://kumulabs.web.app/tahi/>
+
 ## Why Tahi
 
 - **More structured than RAG:** Tahi operates over typed entities, relations, constraints, and provenance, not only retrieved passages.
