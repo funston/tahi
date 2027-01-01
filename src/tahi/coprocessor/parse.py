@@ -382,6 +382,34 @@ Variables start with ?. Use the words of the text, lower case: "the bald eagle" 
 "likes" stays likes, "Every wumpus is a tumpus" is wumpus(?x) -> tumpus(?x)."""
 
 
+FORMAL_GRAMMAR = r"""root ::= statement{1,60} "QUERY: " fact
+statement ::= (fact | rule) "\n"
+fact ::= "not "? name "(" name (", " name)? ")"
+rule ::= atom (" and " atom){0,5} " -> " atom
+atom ::= "not "? name "(" term (", " term)? ")"
+term ::= "?" [a-z] | name
+name ::= word ([ _] word){0,4}
+word ::= [a-z] [a-z0-9]{0,19}
+"""
+"""`FORMAL_SYNTAX` as a grammar an inference engine can enforce while the model writes
+(EBNF as XGrammar reads it). It fixes the form only: whether a statement says what the
+text says, and whether a rule's head variables are bound, is still up to the model."""
+
+_LIST_MARK = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+")
+_HEADING = re.compile(r"^[A-Za-z ]+:$")
+
+
+def strip_layout(text: str) -> str:
+    """Remove layout that carries no logic: list marks, headings such as ``Premises:``,
+    code ticks and a full stop at the end of a line. Nothing else is repaired."""
+    out = []
+    for line in text.splitlines():
+        line = _LIST_MARK.sub("", line).strip().strip("`").strip()
+        if line and not _HEADING.match(line):
+            out.append(line[:-1] if line.endswith(".") else line)
+    return "\n".join(out)
+
+
 def formal_atom(text: str) -> Atom:
     m = _FORMAL_ATOM.match(text.strip())
     if not m:
