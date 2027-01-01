@@ -1,0 +1,632 @@
+{
+  "manifest": {
+    "benchmark": "reasoning_arms",
+    "dataset": "proofwriter+twins",
+    "dataset_sha256": "8659929a15f72fe77797978102f1b19d0dfc3721afd874aba1bf1f07942dad83",
+    "n_items": 24990,
+    "seed": 0,
+    "git_sha": "8411363",
+    "git_dirty": false,
+    "timestamp_utc": "2027-01-01T13:18:19.694827+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1014-nvidia-aarch64-with-glibc2.39",
+    "provider": "",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "judge_model": "",
+    "encoder": "",
+    "encoder_is_fallback": false,
+    "strict_mode": true,
+    "wall_clock_s": 0.0,
+    "llm_usage": {},
+    "notes": ""
+  },
+  "arms": {
+    "cot": {
+      "accuracy": {
+        "proofwriter/CWA/depth-5|0": {
+          "correct": 108,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|1": {
+          "correct": 104,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|2": {
+          "correct": 111,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|3": {
+          "correct": 114,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|4": {
+          "correct": 128,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|5": {
+          "correct": 124,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|6": {
+          "correct": 4,
+          "n": 15
+        },
+        "proofwriter/OWA/NatLang|0": {
+          "correct": 144,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|1": {
+          "correct": 106,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|2": {
+          "correct": 84,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|3": {
+          "correct": 58,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|4": {
+          "correct": 31,
+          "n": 142
+        },
+        "proofwriter/OWA/NatLang|5": {
+          "correct": 4,
+          "n": 13
+        },
+        "proofwriter/OWA/depth-5|0": {
+          "correct": 136,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|1": {
+          "correct": 111,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|2": {
+          "correct": 73,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|3": {
+          "correct": 59,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|4": {
+          "correct": 41,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|5": {
+          "correct": 40,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|6": {
+          "correct": 6,
+          "n": 9
+        },
+        "proofwriter/OWA/depth-5|7": {
+          "correct": 1,
+          "n": 1
+        },
+        "twins|1": {
+          "correct": 258,
+          "n": 400
+        },
+        "twins|2": {
+          "correct": 215,
+          "n": 400
+        },
+        "twins|3": {
+          "correct": 174,
+          "n": 400
+        },
+        "twins|4": {
+          "correct": 146,
+          "n": 400
+        },
+        "twins|5": {
+          "correct": 142,
+          "n": 400
+        }
+      },
+      "twin_pairs_both_right": "259/1000",
+      "mean_completion_tokens": 200.1224907063197,
+      "mean_seconds": 4.68653717472119
+    },
+    "derived_text": {
+      "accuracy": {
+        "proofwriter/CWA/depth-5|0": {
+          "correct": 139,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|1": {
+          "correct": 139,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|2": {
+          "correct": 160,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|3": {
+          "correct": 173,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|4": {
+          "correct": 178,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|5": {
+          "correct": 164,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|6": {
+          "correct": 7,
+          "n": 15
+        },
+        "proofwriter/OWA/depth-5|0": {
+          "correct": 152,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|1": {
+          "correct": 128,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|2": {
+          "correct": 106,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|3": {
+          "correct": 103,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|4": {
+          "correct": 103,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|5": {
+          "correct": 75,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|6": {
+          "correct": 9,
+          "n": 9
+        },
+        "proofwriter/OWA/depth-5|7": {
+          "correct": 1,
+          "n": 1
+        },
+        "twins|1": {
+          "correct": 159,
+          "n": 400
+        },
+        "twins|2": {
+          "correct": 331,
+          "n": 400
+        },
+        "twins|3": {
+          "correct": 330,
+          "n": 400
+        },
+        "twins|4": {
+          "correct": 358,
+          "n": 400
+        },
+        "twins|5": {
+          "correct": 354,
+          "n": 400
+        }
+      },
+      "twin_pairs_both_right": "633/1000",
+      "mean_completion_tokens": 4.182824858757062,
+      "mean_seconds": 0.08865649717514125
+    },
+    "direct": {
+      "accuracy": {
+        "proofwriter/CWA/depth-5|0": {
+          "correct": 127,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|1": {
+          "correct": 98,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|2": {
+          "correct": 104,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|3": {
+          "correct": 108,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|4": {
+          "correct": 116,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|5": {
+          "correct": 107,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|6": {
+          "correct": 6,
+          "n": 15
+        },
+        "proofwriter/OWA/NatLang|0": {
+          "correct": 143,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|1": {
+          "correct": 125,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|2": {
+          "correct": 87,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|3": {
+          "correct": 43,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|4": {
+          "correct": 17,
+          "n": 142
+        },
+        "proofwriter/OWA/NatLang|5": {
+          "correct": 1,
+          "n": 13
+        },
+        "proofwriter/OWA/depth-5|0": {
+          "correct": 149,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|1": {
+          "correct": 119,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|2": {
+          "correct": 75,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|3": {
+          "correct": 36,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|4": {
+          "correct": 16,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|5": {
+          "correct": 6,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|6": {
+          "correct": 8,
+          "n": 9
+        },
+        "proofwriter/OWA/depth-5|7": {
+          "correct": 1,
+          "n": 1
+        },
+        "twins|1": {
+          "correct": 14,
+          "n": 400
+        },
+        "twins|2": {
+          "correct": 4,
+          "n": 400
+        },
+        "twins|3": {
+          "correct": 5,
+          "n": 400
+        },
+        "twins|4": {
+          "correct": 7,
+          "n": 400
+        },
+        "twins|5": {
+          "correct": 4,
+          "n": 400
+        }
+      },
+      "twin_pairs_both_right": "0/1000",
+      "mean_completion_tokens": 4.014684014869888,
+      "mean_seconds": 0.08489126394052045
+    },
+    "llm_parse": {
+      "accuracy": {
+        "proofwriter/CWA/depth-5|0": {
+          "correct": 1,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|1": {
+          "correct": 0,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|2": {
+          "correct": 0,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|3": {
+          "correct": 0,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|4": {
+          "correct": 1,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|5": {
+          "correct": 2,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|6": {
+          "correct": 0,
+          "n": 15
+        },
+        "proofwriter/OWA/NatLang|0": {
+          "correct": 1,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|1": {
+          "correct": 0,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|2": {
+          "correct": 1,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|3": {
+          "correct": 0,
+          "n": 200
+        },
+        "proofwriter/OWA/NatLang|4": {
+          "correct": 0,
+          "n": 142
+        },
+        "proofwriter/OWA/NatLang|5": {
+          "correct": 0,
+          "n": 13
+        },
+        "proofwriter/OWA/depth-5|0": {
+          "correct": 2,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|1": {
+          "correct": 1,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|2": {
+          "correct": 1,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|3": {
+          "correct": 1,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|4": {
+          "correct": 0,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|5": {
+          "correct": 0,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|6": {
+          "correct": 0,
+          "n": 9
+        },
+        "proofwriter/OWA/depth-5|7": {
+          "correct": 0,
+          "n": 1
+        },
+        "twins|1": {
+          "correct": 0,
+          "n": 400
+        },
+        "twins|2": {
+          "correct": 0,
+          "n": 400
+        },
+        "twins|3": {
+          "correct": 0,
+          "n": 400
+        },
+        "twins|4": {
+          "correct": 0,
+          "n": 400
+        },
+        "twins|5": {
+          "correct": 0,
+          "n": 400
+        }
+      },
+      "twin_pairs_both_right": "0/1000",
+      "mean_completion_tokens": 399.3957249070632,
+      "mean_seconds": 8.703519144981412,
+      "translation": {
+        "proofwriter_rows_without_translation": 87,
+        "proofwriter/CWA/depth-5": {
+          "n": 1215,
+          "theory_exact": 0,
+          "mean_statement_recall": 0.0,
+          "mean_statement_precision": 0.0,
+          "query_matched": 11,
+          "correct_when_exact": "0/0",
+          "correct_when_not_exact": "4/1215"
+        },
+        "proofwriter/OWA/NatLang": {
+          "n": 955,
+          "theory_exact": 0,
+          "mean_statement_recall": 0.00022999187734246815,
+          "mean_statement_precision": 1.0,
+          "query_matched": 4,
+          "correct_when_exact": "0/0",
+          "correct_when_not_exact": "2/955"
+        },
+        "proofwriter/OWA/depth-5": {
+          "n": 1123,
+          "theory_exact": 0,
+          "mean_statement_recall": 0.0007296651107871054,
+          "mean_statement_precision": 0.5714285714285714,
+          "query_matched": 1,
+          "correct_when_exact": "0/0",
+          "correct_when_not_exact": "5/1123"
+        }
+      }
+    },
+    "retrieve": {
+      "accuracy": {
+        "proofwriter/CWA/depth-5|0": {
+          "correct": 126,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|1": {
+          "correct": 94,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|2": {
+          "correct": 98,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|3": {
+          "correct": 107,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|4": {
+          "correct": 112,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|5": {
+          "correct": 104,
+          "n": 200
+        },
+        "proofwriter/CWA/depth-5|6": {
+          "correct": 5,
+          "n": 15
+        },
+        "proofwriter/OWA/depth-5|0": {
+          "correct": 152,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|1": {
+          "correct": 119,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|2": {
+          "correct": 76,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|3": {
+          "correct": 40,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|4": {
+          "correct": 11,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|5": {
+          "correct": 6,
+          "n": 200
+        },
+        "proofwriter/OWA/depth-5|6": {
+          "correct": 9,
+          "n": 9
+        },
+        "proofwriter/OWA/depth-5|7": {
+          "correct": 1,
+          "n": 1
+        },
+        "twins|1": {
+          "correct": 19,
+          "n": 400
+        },
+        "twins|2": {
+          "correct": 3,
+          "n": 400
+        },
+        "twins|3": {
+          "correct": 0,
+          "n": 400
+        },
+        "twins|4": {
+          "correct": 1,
+          "n": 400
+        },
+        "twins|5": {
+          "correct": 0,
+          "n": 400
+        }
+      },
+      "twin_pairs_both_right": "0/1000",
+      "mean_completion_tokens": 4.018305084745763,
+      "mean_seconds": 0.08578056497175142
+    }
+  },
+  "tests": {
+    "arm4b_vs_arm2_natlang_owa_all_depths": {
+      "n": 955,
+      "bootstrap": {
+        "arm_a": "cot",
+        "arm_b": "llm_parse",
+        "n": 955,
+        "mean_a": 0.44712041884816756,
+        "mean_b": 0.0020942408376963353,
+        "delta": -0.44502617801047123,
+        "ci_low": -0.47643979057591623,
+        "ci_high": -0.41361256544502617,
+        "ci_excludes_zero": true,
+        "p_value": 2.308244654446434e-128,
+        "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+      },
+      "mcnemar_p": 2.308244654446434e-128
+    },
+    "arm4b_vs_arm2_natlang_owa_depth3plus": {
+      "n": 355,
+      "bootstrap": {
+        "arm_a": "cot",
+        "arm_b": "llm_parse",
+        "n": 355,
+        "mean_a": 0.2619718309859155,
+        "mean_b": 0.0,
+        "delta": -0.2619718309859155,
+        "ci_low": -0.30704225352112674,
+        "ci_high": -0.21690140845070421,
+        "ci_excludes_zero": true,
+        "p_value": 2.0194839173657902e-28,
+        "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+      },
+      "mcnemar_p": 2.0194839173657902e-28
+    },
+    "arm4b_vs_arm2_owa_depth3plus": {
+      "n": 610,
+      "bootstrap": {
+        "arm_a": "cot",
+        "arm_b": "llm_parse",
+        "n": 610,
+        "mean_a": 0.24098360655737705,
+        "mean_b": 0.001639344262295082,
+        "delta": -0.23934426229508196,
+        "ci_low": -0.27377049180327867,
+        "ci_high": -0.20655737704918034,
+        "ci_excludes_zero": true,
+        "p_value": 2.2420775429197073e-44,
+        "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+      },
+      "mcnemar_p": 2.2420775429197073e-44
+    },
+    "arm4_vs_arm2_owa_depth3plus": {
+      "n": 610,
+      "bootstrap": {
+        "arm_a": "cot",
+        "arm_b": "derived_text",
+        "n": 610,
+        "mean_a": 0.24098360655737705,
+        "mean_b": 0.47704918032786886,
+        "delta": 0.2360655737704918,
+        "ci_low": 0.1885245901639344,
+        "ci_high": 0.28032786885245903,
+        "ci_excludes_zero": true,
+        "p_value": 5.026773132675389e-21,
+        "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+      },
+      "mcnemar_p": 5.026773132675389e-21
+    }
+  }
+}
