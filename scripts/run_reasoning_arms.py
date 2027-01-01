@@ -26,6 +26,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -503,31 +504,39 @@ def stage1(args) -> None:
         todo = [q for q in items if q.id not in done]
         print(f"{arm}: {len(done)} done, {len(todo)} to run", flush=True)
         skipped = 0
-        with path.open("a", encoding="utf-8") as fh:
-            for q in todo:
-                tahi = run_tahi(q)
-                if arm in NEEDS_TAHI_PARSE and not tahi.parsed_ok:
+        workers = getattr(args, "workers", 1)
+
+        def one(q: Question, arm: str = arm) -> dict | None:
+            tahi = run_tahi(q)
+            if arm in NEEDS_TAHI_PARSE and not tahi.parsed_ok:
+                return None
+            t0 = time.perf_counter()
+            resp = client.complete(prompt_for(arm, q, tahi))
+            seconds = time.perf_counter() - t0
+            if arm == "llm_parse":
+                pred, extra = score_llm_parse(resp.text, q)
+            else:
+                pred, extra = read_answer(resp.text), {}
+            if arm == "cot":
+                extra["steps_valid"] = cot_steps_valid(resp.text, q, tahi)
+            usage = getattr(resp, "usage", None) or {}
+            return {
+                "id": q.id, "source": q.source, "world": q.world, "depth": q.depth,
+                "label": q.label, "pred": pred, "correct": pred == q.label,
+                "twin": q.twin, "tahi_answer": tahi.answer, "tahi_parsed": tahi.parsed_ok,
+                "prompt_tokens": usage.get("prompt_tokens", 0),
+                "completion_tokens": usage.get("completion_tokens", 0),
+                "seconds": round(seconds, 3), "workers": workers,
+                "output": resp.text, **extra,
+            }
+
+        # map() yields in input order, so the file is written in the same order at any
+        # worker count. "seconds" is per request and rises with concurrent requests.
+        with path.open("a", encoding="utf-8") as fh, ThreadPoolExecutor(workers) as pool:
+            for row in pool.map(one, todo):
+                if row is None:
                     skipped += 1
                     continue
-                prompt = prompt_for(arm, q, tahi)
-                before = (client.total_prompt_tokens, client.total_completion_tokens)
-                t0 = time.perf_counter()
-                resp = client.complete(prompt)
-                seconds = time.perf_counter() - t0
-                if arm == "llm_parse":
-                    pred, extra = score_llm_parse(resp.text, q)
-                else:
-                    pred, extra = read_answer(resp.text), {}
-                if arm == "cot":
-                    extra["steps_valid"] = cot_steps_valid(resp.text, q, tahi)
-                row = {
-                    "id": q.id, "source": q.source, "world": q.world, "depth": q.depth,
-                    "label": q.label, "pred": pred, "correct": pred == q.label,
-                    "twin": q.twin, "tahi_answer": tahi.answer, "tahi_parsed": tahi.parsed_ok,
-                    "prompt_tokens": client.total_prompt_tokens - before[0],
-                    "completion_tokens": client.total_completion_tokens - before[1],
-                    "seconds": round(seconds, 3), "output": resp.text, **extra,
-                }
                 fh.write(json.dumps(row) + "\n")
                 fh.flush()
         if skipped:
@@ -647,6 +656,8 @@ def main() -> None:
     ap.add_argument("--mutation-rate", type=float, default=0.05)
     ap.add_argument("--out", default=str(RESULTS / "reasoning_stage0.json"))
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="stage 1: concurrent requests to the model server")
     ap.add_argument("--no-natlang", action="store_true",
                     help="leave out ProofWriter's human-written NatLang set")
     args = ap.parse_args()
