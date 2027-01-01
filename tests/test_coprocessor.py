@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -292,3 +293,64 @@ def test_irregular_and_phrasal_verbs_match_proofwriter():
     ]
     for sentence, rep in zip(pt.sentences, reps, strict=True):
         assert same(pt.by_sentence[sentence], from_representation(rep))
+
+
+def _pw_line(tid, theory, triples, rules, questions):
+    return json.dumps({
+        "id": tid, "theory": theory,
+        "triples": {f"triple{i + 1}": {"text": t, "representation": r}
+                    for i, (t, r) in enumerate(triples)},
+        "rules": {f"rule{i + 1}": {"text": t, "representation": r}
+                  for i, (t, r) in enumerate(rules)},
+        "questions": {f"Q{i + 1}": {"question": q, "answer": a, "QDep": d, "representation": r}
+                      for i, (q, a, d, r) in enumerate(questions)},
+    })
+
+
+def test_stage1_runs_resumes_and_skips_unparseable_natlang(tmp_path, monkeypatch):
+    m = _script()
+    fact = ("Bob is big.", '("Bob" "is" "big" "+")')
+    rule = ("If someone is big then they are red.",
+            '((("someone" "is" "big" "+")) -> ("someone" "is" "red" "+"))')
+    q = ("Bob is red.", True, 1, '("Bob" "is" "red" "+")')
+    root = tmp_path / "pw"
+    for world, split, theory in [("OWA", "depth-5", "Bob is big. If someone is big then they are red."),
+                                 ("CWA", "depth-5", "Bob is big. If someone is big then they are red."),
+                                 ("OWA", "NatLang", "Bob is quite big. Big folks tend to be red.")]:
+        d = root / world / split
+        d.mkdir(parents=True)
+        (d / "meta-test.jsonl").write_text(_pw_line(f"{world}-{split}-1", theory, [fact], [rule], [q]) + "\n")
+
+    class Fake:
+        model = "fake-model"
+        fallback_calls = 0
+
+        def __init__(self, **kw):
+            self.total_prompt_tokens = self.total_completion_tokens = 0
+
+        def complete(self, prompt):
+            self.total_prompt_tokens += 10
+            self.total_completion_tokens += 5
+            text = ("big(bob)\nbig(?x) -> red(?x)\nQUERY: red(bob)" if "Translate" in prompt
+                    else "Answer: True")
+            return type("R", (), {"text": text})()
+
+    import tahi.llm_client
+    monkeypatch.setattr(tahi.llm_client, "LLMClient", Fake)
+    monkeypatch.setattr(m, "RESULTS", tmp_path / "results")
+    args = m.argparse.Namespace(proofwriter=str(root), per_depth=5, twins_per_depth=1, seed=0,
+                                arms="direct,derived_text,llm_parse,cot", no_natlang=False,
+                                model="fake-model", force=False)
+    m.stage1(args)
+    m.stage1(args)  # resumes: nothing rerun, no duplicates
+    out = tmp_path / "results" / "reasoning_arms" / "fake-model"
+    rows = {arm: [json.loads(x) for x in (out / f"{arm}.jsonl").read_text().splitlines()]
+            for arm in ("direct", "derived_text", "llm_parse", "cot")}
+    assert any(r["source"] == "proofwriter/OWA/NatLang" for r in rows["llm_parse"])
+    assert not any(r["source"] == "proofwriter/OWA/NatLang" for r in rows["derived_text"])
+    assert len({r["id"] for r in rows["direct"]}) == len(rows["direct"])
+    nat = [r for r in rows["llm_parse"] if r["source"] == "proofwriter/OWA/NatLang"]
+    assert nat[0]["pred"] == "True" and nat[0]["correct"]
+    m.summarize(args)
+    summary = json.loads((tmp_path / "results" / "reasoning_arms_fake-model.json").read_text())
+    assert "arm4b_vs_arm2_natlang_owa_all_depths" in summary["tests"]

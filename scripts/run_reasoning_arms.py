@@ -59,6 +59,7 @@ TEMPLATED = ("depth-0", "depth-1", "depth-2", "depth-3", "depth-3ext", "depth-5"
              "birds-electricity")
 NATLANG = ("NatLang", "depth-3ext-NatLang")
 LABEL = {True: "True", False: "False", "Unknown": "Unknown"}
+NEEDS_TAHI_PARSE = ("retrieve", "derived_text")
 ARMS = ("direct", "cot", "retrieve", "derived_text", "llm_parse", "gcca")
 
 
@@ -477,6 +478,11 @@ def stage1(args) -> None:
     for world in ("OWA", "CWA"):
         items += sample(list(pw_questions(root, world, "depth-5")), args.per_depth, args.seed)
     items += twin_questions(args.twins_per_depth, args.seed)
+    if not args.no_natlang:
+        # Human-written paraphrases. tahi's template parser cannot read them, so arms
+        # that need tahi's parse (retrieve, derived_text) skip these items; arm 4b
+        # (the model writes the logic) is the one the amendment's gate is about.
+        items += sample(list(pw_questions(root, "OWA", "NatLang")), args.per_depth, args.seed)
     out_dir = RESULTS / "reasoning_arms" / re.sub(r"[^\w.-]", "_", client.model)
     out_dir.mkdir(parents=True, exist_ok=True)
     for arm in args.arms.split(","):
@@ -489,9 +495,13 @@ def stage1(args) -> None:
             done = {json.loads(ln)["id"] for ln in path.read_text(encoding="utf-8").splitlines()}
         todo = [q for q in items if q.id not in done]
         print(f"{arm}: {len(done)} done, {len(todo)} to run", flush=True)
+        skipped = 0
         with path.open("a", encoding="utf-8") as fh:
             for q in todo:
                 tahi = run_tahi(q)
+                if arm in NEEDS_TAHI_PARSE and not tahi.parsed_ok:
+                    skipped += 1
+                    continue
                 prompt = prompt_for(arm, q, tahi)
                 before = (client.total_prompt_tokens, client.total_completion_tokens)
                 t0 = time.perf_counter()
@@ -513,6 +523,8 @@ def stage1(args) -> None:
                 }
                 fh.write(json.dumps(row) + "\n")
                 fh.flush()
+        if skipped:
+            print(f"{arm}: skipped {skipped} items tahi's parser cannot read", flush=True)
     if client.fallback_calls:
         raise SystemExit(f"{client.fallback_calls} fallback calls: results are not valid")
 
@@ -541,6 +553,27 @@ def summarize(args) -> None:
             "mean_seconds": sum(r["seconds"] for r in by.values()) / max(1, len(by)),
         }
     tests = {}
+
+    def paired(a_arm: str, b_arm: str, source: str, min_depth: int) -> dict | None:
+        if a_arm not in rows or b_arm not in rows:
+            return None
+        ids = sorted(i for i, r in rows[a_arm].items() if r["source"] == source
+                     and r["depth"] >= min_depth and i in rows[b_arm])
+        if not ids:
+            return None
+        a = [float(rows[a_arm][i]["correct"]) for i in ids]
+        b = [float(rows[b_arm][i]["correct"]) for i in ids]
+        cmp = bootstrap_paired_delta(a, b, arm_a=a_arm, arm_b=b_arm)
+        return {"n": len(ids), "bootstrap": cmp.__dict__, "mcnemar_p": mcnemar_p_value(a, b)}
+
+    for name, args_ in {
+        "arm4b_vs_arm2_natlang_owa_all_depths": ("cot", "llm_parse", "proofwriter/OWA/NatLang", 0),
+        "arm4b_vs_arm2_natlang_owa_depth3plus": ("cot", "llm_parse", "proofwriter/OWA/NatLang", 3),
+        "arm4b_vs_arm2_owa_depth3plus": ("cot", "llm_parse", "proofwriter/OWA/depth-5", 3),
+    }.items():
+        result = paired(*args_)
+        if result:
+            tests[name] = result
     if "cot" in rows and "derived_text" in rows:
         ids = sorted(i for i, r in rows["cot"].items() if r["source"] == "proofwriter/OWA/depth-5"
                      and r["depth"] >= 3 and i in rows["derived_text"])
@@ -576,6 +609,8 @@ def main() -> None:
     ap.add_argument("--mutation-rate", type=float, default=0.05)
     ap.add_argument("--out", default=str(RESULTS / "reasoning_stage0.json"))
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--no-natlang", action="store_true",
+                    help="leave out ProofWriter's human-written NatLang set")
     args = ap.parse_args()
     if args.stage == "stage0":
         out = Path(args.out)

@@ -96,6 +96,22 @@ model text, and the paper says so.
 - Any run with `strict_mode` off, a fallback LLM call or a fallback encoder.
 - Any change to the sample after looking at per-item results.
 
+## Amendment 1 (2027-01-01, before any stage 1 run)
+
+Added after the audit of 1 January, with no model results seen. Stage 0 showed that tahi's
+template parser reads 1.2% of ProofWriter's human-written NatLang sentences. On real text,
+then, a separate reasoner is only useful if the language model can write the logic itself.
+
+- Stage 1 also samples ProofWriter `OWA/NatLang/meta-test.jsonl`, up to 200 questions per
+  `QDep`, seed 0. Arms 3 and 4 need tahi's parse and skip these items. Arms 1, 2 and 4b run
+  on them.
+- **New gate, decided now:** on NatLang, arm 4b must beat arm 2, with the paired bootstrap
+  95% interval above 0, with Qwen2.5-14B-Instruct, over all depths. If it does not, a separate
+  reasoner helps only when someone hand-writes the logic, and the paper says so. The same
+  comparison at `QDep` ≥ 3, and for the 1.5B model, is reported beside it.
+- The script reports arm 4b against arm 2 on the templated OWA set as well, so the parsing
+  cost on human text can be separated from the reasoning gain.
+
 ## Results
 
 ### Stage 0, first run (`results/reasoning_stage0.json`, commit a64165e)
