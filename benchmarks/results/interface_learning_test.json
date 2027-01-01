@@ -1,0 +1,1304 @@
+{
+  "manifest": {
+    "benchmark": "interface_learning",
+    "dataset": "metaqa/vanilla/test",
+    "dataset_sha256": "5b979df518dab3d582b1515c9899b7c357742ad7ff0bc858ab463293f709e231",
+    "n_items": 39093,
+    "seed": 0,
+    "git_sha": "3ecc2e4",
+    "git_dirty": false,
+    "timestamp_utc": "2027-01-01T20:19:53.395953+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1014-nvidia-aarch64-with-glibc2.39",
+    "provider": "",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "judge_model": "",
+    "encoder": "",
+    "encoder_is_fallback": false,
+    "strict_mode": true,
+    "wall_clock_s": 2251.736822660081,
+    "llm_usage": {},
+    "notes": "{\"model\": \"Qwen/Qwen2.5-1.5B-Instruct\", \"revision\": \"989aa7980e4cf806f80c7fef2b1adb7bc71aa306\", \"slot\": \"[entity]\", \"max_steps\": 3, \"train_steps\": 600, \"batch\": 64, \"lr\": 0.001, \"sizes\": [10, 30, 100, 300, 1000, 3000, 10000], \"seeds\": [0, 1, 2], \"limit\": 0}"
+  },
+  "rows": [
+    {
+      "arm": "head",
+      "n": 10,
+      "seed": 0,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 1291,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 2777,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 250,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 10,
+      "seed": 0,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 107,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 421,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 376,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 10,
+      "seed": 0,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 951,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 2780,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 1617,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 30,
+      "seed": 0,
+      "wordings_in_training": 30,
+      "accuracy": {
+        "1-hop": {
+          "correct": 3942,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 3701,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 2697,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 30,
+      "seed": 0,
+      "wordings_in_training": 30,
+      "accuracy": {
+        "1-hop": {
+          "correct": 708,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 806,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 902,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 30,
+      "seed": 0,
+      "wordings_in_training": 30,
+      "accuracy": {
+        "1-hop": {
+          "correct": 3296,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 3250,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 2561,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 100,
+      "seed": 0,
+      "wordings_in_training": 93,
+      "accuracy": {
+        "1-hop": {
+          "correct": 6748,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 8552,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 4533,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 100,
+      "seed": 0,
+      "wordings_in_training": 93,
+      "accuracy": {
+        "1-hop": {
+          "correct": 1750,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 2407,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 3013,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 100,
+      "seed": 0,
+      "wordings_in_training": 93,
+      "accuracy": {
+        "1-hop": {
+          "correct": 6078,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 6513,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 5299,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 300,
+      "seed": 0,
+      "wordings_in_training": 219,
+      "accuracy": {
+        "1-hop": {
+          "correct": 8705,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 12929,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 9522,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 300,
+      "seed": 0,
+      "wordings_in_training": 219,
+      "accuracy": {
+        "1-hop": {
+          "correct": 4606,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 5845,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 6789,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 300,
+      "seed": 0,
+      "wordings_in_training": 219,
+      "accuracy": {
+        "1-hop": {
+          "correct": 7675,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 10491,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 10010,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 1000,
+      "seed": 0,
+      "wordings_in_training": 407,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9340,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14565,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 13263,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 1000,
+      "seed": 0,
+      "wordings_in_training": 407,
+      "accuracy": {
+        "1-hop": {
+          "correct": 7898,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 11786,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 12136,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 1000,
+      "seed": 0,
+      "wordings_in_training": 407,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9117,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 13840,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 13155,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 3000,
+      "seed": 0,
+      "wordings_in_training": 490,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9376,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14750,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14188,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 3000,
+      "seed": 0,
+      "wordings_in_training": 490,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9369,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14350,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14103,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 3000,
+      "seed": 0,
+      "wordings_in_training": 490,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14585,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14103,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 10000,
+      "seed": 0,
+      "wordings_in_training": 506,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14864,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14274,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 10000,
+      "seed": 0,
+      "wordings_in_training": 506,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14871,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14274,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 10000,
+      "seed": 0,
+      "wordings_in_training": 506,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14871,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14274,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 10,
+      "seed": 1,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 1164,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 1192,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 193,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 10,
+      "seed": 1,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 258,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 178,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 406,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 10,
+      "seed": 1,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 770,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 1105,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 1890,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 30,
+      "seed": 1,
+      "wordings_in_training": 29,
+      "accuracy": {
+        "1-hop": {
+          "correct": 4022,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 3432,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 2217,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 30,
+      "seed": 1,
+      "wordings_in_training": 29,
+      "accuracy": {
+        "1-hop": {
+          "correct": 675,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 699,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 946,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 30,
+      "seed": 1,
+      "wordings_in_training": 29,
+      "accuracy": {
+        "1-hop": {
+          "correct": 3070,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 2816,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 2876,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 100,
+      "seed": 1,
+      "wordings_in_training": 90,
+      "accuracy": {
+        "1-hop": {
+          "correct": 5676,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 9954,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 5750,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 100,
+      "seed": 1,
+      "wordings_in_training": 90,
+      "accuracy": {
+        "1-hop": {
+          "correct": 1469,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 2735,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 2769,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 100,
+      "seed": 1,
+      "wordings_in_training": 90,
+      "accuracy": {
+        "1-hop": {
+          "correct": 4826,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 7202,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 5154,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 300,
+      "seed": 1,
+      "wordings_in_training": 218,
+      "accuracy": {
+        "1-hop": {
+          "correct": 8761,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 11807,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 10008,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 300,
+      "seed": 1,
+      "wordings_in_training": 218,
+      "accuracy": {
+        "1-hop": {
+          "correct": 4138,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 5958,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 6699,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 300,
+      "seed": 1,
+      "wordings_in_training": 218,
+      "accuracy": {
+        "1-hop": {
+          "correct": 8048,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 9742,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 9729,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 1000,
+      "seed": 1,
+      "wordings_in_training": 407,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9238,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14460,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 13671,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 1000,
+      "seed": 1,
+      "wordings_in_training": 407,
+      "accuracy": {
+        "1-hop": {
+          "correct": 7481,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 11838,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 12090,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 1000,
+      "seed": 1,
+      "wordings_in_training": 407,
+      "accuracy": {
+        "1-hop": {
+          "correct": 8941,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 13462,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 12773,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 3000,
+      "seed": 1,
+      "wordings_in_training": 495,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9315,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14717,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14256,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 3000,
+      "seed": 1,
+      "wordings_in_training": 495,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9257,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14654,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14144,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 3000,
+      "seed": 1,
+      "wordings_in_training": 495,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9378,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14815,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14162,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 10000,
+      "seed": 1,
+      "wordings_in_training": 511,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14863,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14274,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 10000,
+      "seed": 1,
+      "wordings_in_training": 511,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14863,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14261,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 10000,
+      "seed": 1,
+      "wordings_in_training": 511,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14863,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14261,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 10,
+      "seed": 2,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 3300,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 2030,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 378,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 10,
+      "seed": 2,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 259,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 280,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 241,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 10,
+      "seed": 2,
+      "wordings_in_training": 10,
+      "accuracy": {
+        "1-hop": {
+          "correct": 1846,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 1478,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 1670,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 30,
+      "seed": 2,
+      "wordings_in_training": 29,
+      "accuracy": {
+        "1-hop": {
+          "correct": 3627,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 3637,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 2256,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 30,
+      "seed": 2,
+      "wordings_in_training": 29,
+      "accuracy": {
+        "1-hop": {
+          "correct": 438,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 713,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 1077,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 30,
+      "seed": 2,
+      "wordings_in_training": 29,
+      "accuracy": {
+        "1-hop": {
+          "correct": 2819,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 2386,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 2547,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 100,
+      "seed": 2,
+      "wordings_in_training": 91,
+      "accuracy": {
+        "1-hop": {
+          "correct": 6077,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 8295,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 7159,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 100,
+      "seed": 2,
+      "wordings_in_training": 91,
+      "accuracy": {
+        "1-hop": {
+          "correct": 1396,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 2015,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 3781,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 100,
+      "seed": 2,
+      "wordings_in_training": 91,
+      "accuracy": {
+        "1-hop": {
+          "correct": 4523,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 5334,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 6955,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 300,
+      "seed": 2,
+      "wordings_in_training": 226,
+      "accuracy": {
+        "1-hop": {
+          "correct": 8661,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 13230,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 11237,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 300,
+      "seed": 2,
+      "wordings_in_training": 226,
+      "accuracy": {
+        "1-hop": {
+          "correct": 4581,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 5702,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 7249,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 300,
+      "seed": 2,
+      "wordings_in_training": 226,
+      "accuracy": {
+        "1-hop": {
+          "correct": 8312,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 9721,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 10247,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 1000,
+      "seed": 2,
+      "wordings_in_training": 412,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9053,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14465,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 13607,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 1000,
+      "seed": 2,
+      "wordings_in_training": 412,
+      "accuracy": {
+        "1-hop": {
+          "correct": 7791,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 12251,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 12142,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 1000,
+      "seed": 2,
+      "wordings_in_training": 412,
+      "accuracy": {
+        "1-hop": {
+          "correct": 8851,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 13670,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 12975,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 3000,
+      "seed": 2,
+      "wordings_in_training": 485,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9383,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14798,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14177,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 3000,
+      "seed": 2,
+      "wordings_in_training": 485,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9217,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14382,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14020,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 3000,
+      "seed": 2,
+      "wordings_in_training": 485,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9336,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14620,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14020,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "head",
+      "n": 10000,
+      "seed": 2,
+      "wordings_in_training": 509,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14871,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14274,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count",
+      "n": 10000,
+      "seed": 2,
+      "wordings_in_training": 509,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14831,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14274,
+          "n": 14274
+        }
+      }
+    },
+    {
+      "arm": "count_nn",
+      "n": 10000,
+      "seed": 2,
+      "wordings_in_training": 509,
+      "accuracy": {
+        "1-hop": {
+          "correct": 9404,
+          "n": 9947
+        },
+        "2-hop": {
+          "correct": 14831,
+          "n": 14872
+        },
+        "3-hop": {
+          "correct": 14274,
+          "n": 14274
+        }
+      }
+    }
+  ],
+  "some_exact_path_exists": {
+    "1-hop": {
+      "correct": 9454,
+      "n": 9947
+    },
+    "2-hop": {
+      "correct": 14872,
+      "n": 14872
+    },
+    "3-hop": {
+      "correct": 14274,
+      "n": 14274
+    }
+  },
+  "distinct_wordings": {
+    "train": 521,
+    "test": 503,
+    "test_not_in_train": 0
+  }
+}
