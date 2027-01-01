@@ -1,7 +1,7 @@
 # Tahi
 
 **Tahi is a design for a language model built from three separate parts (language, memory
-and reasoning) that train together through one shared workspace.**
+and reasoning) that train together through one shared interface.**
 
 Symbolic reasoning, graph databases, neural memory and transformers already exist
 independently. Making them work together as one unified, trainable architecture is the
@@ -22,16 +22,16 @@ Tahi is the architecture proposed in its Section 10. The paper's experiments liv
 | Language | Turns a question into steps, and the result back into words. Stores no facts. | A small trained head on a frozen model chooses which relation to follow at each step, and when to stop. |
 | Memory | Holds every fact as an edge in a typed graph. | Facts are written and edited, not trained. |
 | Reasoning | Follows relations and applies rules a person can read. | Starts from rules mined from the graph; training refines them. |
-| Shared workspace | Where the parts meet: a weight on each entity in memory, and the relation being followed. | Nothing to train. |
+| Shared interface | Where the parts meet: a weight on each entity in memory, and the relation being followed. | Nothing to train. |
 
-The parts never call each other. Each reads the workspace, changes it, and passes it on, so
+The parts never call each other. Each reads the interface, changes it, and passes it on, so
 any part can be swapped or measured on its own.
 
 **How the interface learns.** One step of reasoning moves the weight from each entity to
 its neighbours along the chosen relation. That is a sparse matrix product over the graph
 (the operation of TensorLog and Neural LP), so a step is exact when the weight sits on one
 entity and differentiable when it is spread out. The system trains from question and answer
-pairs with no labelled reasoning steps: the loss on the final workspace flows back through
+pairs with no labelled reasoning steps: the loss on the final entity weights flows back through
 the matrix products into the language part. When answering, each soft choice is replaced by
 its single best option, so the answer comes from an exact walk that can be printed and
 checked.
@@ -59,7 +59,7 @@ This is a design with some parts built. Nothing has been trained end to end.
 | Runtime pipeline and prompt integration (`TahiRuntime`) | Built, on `main`. Its planner and simulator are heuristic. |
 | Rule mining from the graph | Built, in review: [PR 1](https://github.com/funston/tahi/pull/1) |
 | Exact reasoner that returns a checkable proof (`tahi.coprocessor`) | Built, in review: [PR 2](https://github.com/funston/tahi/pull/2) |
-| Shared workspace | Not built |
+| Shared interface | Not built |
 | Trainable reasoning, and training from question and answer pairs | Not built |
 
 Two milestones come first, each with its criteria committed before any run:
