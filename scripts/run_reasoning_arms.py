@@ -50,6 +50,7 @@ from tahi.coprocessor.parse import (  # noqa: E402
     parse_formal,
     same,
     split_sentences,
+    translation_match,
 )
 from tahi.coprocessor.synthetic import Generator  # noqa: E402
 from tahi.eval.manifest import RunManifest, sha256_of, sha256_of_obj, write_artifact  # noqa: E402
@@ -434,10 +435,16 @@ def score_llm_parse(text: str, q: Question) -> tuple[str, dict]:
             body.append(line)
     pt = parse_formal("\n".join(body), world=q.world)
     info = {"lines": len(pt.sentences), "failures": len(pt.failures)}
+    if q.gold_facts or q.gold_rules:
+        # Secondary measure (Amendment 2): the written logic against the gold logic.
+        info["translation"] = translation_match(pt.by_sentence.values(),
+                                                [*q.gold_facts, *q.gold_rules])
     if query_line is None:
         return "", {**info, "error": "no QUERY line"}
     try:
         goal = formal_atom(query_line)
+        if q.gold_query is not None:
+            info["query_matched"] = goal == q.gold_query
         return solve(pt.theory, goal).value, info
     except (ParseError, ValueError) as exc:
         return "", {**info, "error": str(exc)}
@@ -529,6 +536,35 @@ def stage1(args) -> None:
         raise SystemExit(f"{client.fallback_calls} fallback calls: results are not valid")
 
 
+def translation_summary(rows) -> dict:
+    """Arm 4b's secondary measure, per source: how often the written logic matches the
+    gold logic, and accuracy split by whether it did. Not part of any pass mark."""
+    by = defaultdict(list)
+    missing = 0
+    for r in rows:
+        if "translation" in r:
+            by[r["source"]].append(r)
+        elif r["source"].startswith("proofwriter/"):
+            missing += 1  # written before Amendment 2; its raw output is still in the row
+    out = {"proofwriter_rows_without_translation": missing} if missing else {}
+    for source, rs in sorted(by.items()):
+        exact = [r for r in rs if r["translation"]["exact"]]
+        inexact = [r for r in rs if not r["translation"]["exact"]]
+        recalls = [r["translation"]["recall"] for r in rs if r["translation"]["recall"] is not None]
+        precs = [r["translation"]["precision"] for r in rs
+                 if r["translation"]["precision"] is not None]
+        out[source] = {
+            "n": len(rs),
+            "theory_exact": len(exact),
+            "mean_statement_recall": sum(recalls) / len(recalls) if recalls else None,
+            "mean_statement_precision": sum(precs) / len(precs) if precs else None,
+            "query_matched": sum(bool(r.get("query_matched")) for r in rs),
+            "correct_when_exact": f"{sum(r['correct'] for r in exact)}/{len(exact)}",
+            "correct_when_not_exact": f"{sum(r['correct'] for r in inexact)}/{len(inexact)}",
+        }
+    return out
+
+
 def summarize(args) -> None:
     from tahi.eval.stats import bootstrap_paired_delta, mcnemar_p_value
 
@@ -552,6 +588,8 @@ def summarize(args) -> None:
             / max(1, len(by)),
             "mean_seconds": sum(r["seconds"] for r in by.values()) / max(1, len(by)),
         }
+    if "llm_parse" in rows:
+        table["llm_parse"]["translation"] = translation_summary(rows["llm_parse"].values())
     tests = {}
 
     def paired(a_arm: str, b_arm: str, source: str, min_depth: int) -> dict | None:

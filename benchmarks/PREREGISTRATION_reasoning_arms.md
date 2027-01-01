@@ -112,6 +112,26 @@ then, a separate reasoner is only useful if the language model can write the log
 - The script reports arm 4b against arm 2 on the templated OWA set as well, so the parsing
   cost on human text can be separated from the reasoning gain.
 
+## Amendment 2 (2027-01-01, before any stage 1 run)
+
+Added with no model results seen. The verifier checks a proof against the theory it is given,
+so when the language model writes the logic (arm 4b) it cannot tell a wrong translation from a
+right one. A wrong translation can still give the right answer, and then arm 4b's accuracy
+overstates what the model understood.
+
+- **Secondary measure, translation accuracy.** For every ProofWriter item in arm 4b, the
+  statements the model writes are compared with ProofWriter's gold logic
+  (`translation_match` in `coprocessor/parse.py`): the share of gold statements written
+  (recall), the share of written statements that are gold (precision), whether the whole
+  theory matches exactly, and whether the query matches. Rules are compared after renaming
+  variables and sorting the body. Matching is otherwise strict, predicate and constant spelling
+  included, so it undercounts translations that are right under other names. The synthetic
+  twins have no gold logic and are not scored.
+- The summary reports these per source, and arm 4b's accuracy split by whether the theory
+  matched exactly.
+- **No pass mark changes.** The gates of the original plan and Amendment 1 stand as written.
+  Translation accuracy is reported beside them, not used to pass or fail anything.
+
 ## Results
 
 ### Stage 0, first run (`results/reasoning_stage0.json`, commit a64165e)

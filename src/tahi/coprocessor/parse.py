@@ -331,6 +331,46 @@ def same(a: Atom | Rule, b: Atom | Rule) -> bool:
     return a == b
 
 
+def canonical(item: Atom | Rule) -> Atom | Rule:
+    """Rename a rule's variables in order of first use (?v0, ?v1, ...) and sort its
+    body, so two rules that differ only in variable names compare equal."""
+    if isinstance(item, Atom):
+        return item
+    names: dict[str, str] = {}
+
+    def term(t: str) -> str:
+        if t.startswith("?"):
+            names.setdefault(t, f"?v{len(names)}")
+            return names[t]
+        return t
+
+    def atom(a: Atom) -> Atom:
+        return Atom(a.pred, tuple(term(t) for t in a.args), a.negated)
+
+    # Name variables from the head first: its variables all occur in the body, and the
+    # head does not depend on body order.
+    head = atom(item.head)
+    body = sorted(atom(a) for a in sorted(item.body, key=lambda a: (a.pred, a.negated)))
+    return Rule(head, tuple(body))
+
+
+def translation_match(written: Iterable[Atom | Rule], gold: Iterable[Atom | Rule]) -> dict:
+    """Compare the statements a model wrote with the gold logic, exactly.
+
+    The verifier checks a proof against the theory it is given, so it cannot tell a
+    wrong translation from a right one. This score can. Matching is strict: after
+    variable renaming and body sorting, a written statement counts only if it equals a
+    gold one, predicate and constant spelling included. It therefore undercounts
+    translations that are right under another name."""
+    w = {canonical(x) for x in written}
+    g = {canonical(x) for x in gold}
+    hit = len(w & g)
+    return {"gold": len(g), "written": len(w), "matched": hit,
+            "recall": hit / len(g) if g else None,
+            "precision": hit / len(w) if w else None,
+            "exact": bool(g) and w == g}
+
+
 # -- tahi's own syntax, for a language model to write (arm 4b) ---------------------
 
 _FORMAL_ATOM = re.compile(r"^(not\s+)?([a-z][\w ]*?)\(([^()]*)\)$")

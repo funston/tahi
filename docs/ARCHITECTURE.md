@@ -95,10 +95,20 @@ interface is discrete, so every answer has a proof that can be printed and check
 | --- | --- | --- | --- |
 | Rule miner | Horn rules and their confidences | Edges in graph memory, no labels | In PR (PR 1) |
 | Path miner (E9) | Which relation path answers a question type | 2 or more question and answer pairs | In PR, `funston/data-ceiling` PR 1 |
-| Language part | Nothing. It is prompted to write the formal syntax (arm 4b). | None | In PR, not yet run |
+| Language part | Nothing yet. It is prompted to write the formal syntax (arm 4b); its translations are scored against gold logic. | None | In PR, not yet run. Filtered fine-tuning on its own verified translations is a Proposed stage 2 option (below). |
 | Rule weights, differentiable relation following | A weight per mined rule, or per relation step, as in TensorLog and Neural LP. One step moves a weighting over entities along a relation, which is a sparse matrix product, so the loss on the final answer set trains the weights. | Question and answer pairs only, no labelled steps | Proposed (milestone 2, MetaQA, frozen 1.5B model) |
 | Small head on the language model | A weighting over relations per step, and a stop signal, trained through the step above | Same loss | Proposed, with milestone 2 |
 | GCCA adapter | Cross-attention blocks in the frozen model (gate `tanh(alpha)` at 0, every 4th layer, 64-token chunks) that read encoded conclusions instead of prompt text | Conclusions from the reasoning part, trained to reproduce arm 4's answers with fewer prompt tokens | Frozen. Built only if arm 4 beats CoT at depth 3 and above. |
+
+**A simpler stage 2 option (Proposed).** Before any gradient through the reasoner, the language part
+could be fine-tuned on its own successful translations, in the style of expert iteration: sample several
+translations per training question, keep only those whose executed answer is right and whose proof
+`verify` accepts (and, where gold logic exists, whose translation matches it), and fine-tune on the kept set.
+The signal is still question and answer pairs; the reasoner stays exact and untrained. It trains only the
+translator, so it tests whether language can be learned separately from reasoning, and it needs no new
+machinery beyond what stage 1 records. A filter on the answer alone would keep wrong translations that happen
+to give the right answer, which is why stage 1 now scores translation accuracy (Amendment 2 of the
+pre-registration).
 
 At answer time, the proposed trained system would replace each soft choice with its single best option,
 so the answer still comes from an exact walk that `verify` can check.
@@ -128,6 +138,8 @@ a difference of +0.014 with 95% interval [+0.004, +0.025]. That run also had a d
 2. **Stage 1 (pre-registered, needs a GPU).** `benchmarks/PREREGISTRATION_reasoning_arms.md`, arms 1 to 4b.
    Stop if arm 4 does not beat CoT at depth 3 and above, or if the gain vanishes when the language model writes
    the logic (arm 4b) on NatLang (Amendment 1: arm 4b must beat CoT with a 14B model, bootstrap interval above 0).
+   Arm 4b's translations are also scored against ProofWriter's gold logic (Amendment 2), reported beside the
+   gate and not part of it.
 3. **Arm 5, GCCA (frozen).** Only if gate 2 passes and the text interface costs too many tokens. Stop if it
    does not match arm 4 with fewer prompt tokens.
 4. **Milestone 2, trainable reasoning on MetaQA (proposed).** Only if gate 2 passes. Stop if a fine-tuned

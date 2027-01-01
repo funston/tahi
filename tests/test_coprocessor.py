@@ -351,6 +351,22 @@ def test_stage1_runs_resumes_and_skips_unparseable_natlang(tmp_path, monkeypatch
     assert len({r["id"] for r in rows["direct"]}) == len(rows["direct"])
     nat = [r for r in rows["llm_parse"] if r["source"] == "proofwriter/OWA/NatLang"]
     assert nat[0]["pred"] == "True" and nat[0]["correct"]
+    assert nat[0]["translation"]["exact"] and nat[0]["query_matched"]
+    assert not any("translation" in r for r in rows["llm_parse"] if r["source"] == "twins")
     m.summarize(args)
     summary = json.loads((tmp_path / "results" / "reasoning_arms_fake-model.json").read_text())
     assert "arm4b_vs_arm2_natlang_owa_all_depths" in summary["tests"]
+    tr = summary["arms"]["llm_parse"]["translation"]
+    assert tr["proofwriter/OWA/NatLang"]["theory_exact"] == 1
+
+
+def test_translation_match_ignores_variable_names_and_body_order():
+    from tahi.coprocessor.parse import parse_formal, translation_match
+    gold = [from_representation('("Bob" "is" "big" "+")'),
+            from_representation('((("someone" "is" "big" "+") ("someone" "likes" "cat" "+"))'
+                                ' -> ("someone" "is" "red" "+"))')]
+    right = parse_formal("big(bob)\nlikes(?y, cat) and big(?y) -> red(?y)").by_sentence.values()
+    assert translation_match(right, gold)["exact"]
+    wrong = parse_formal("big(bob)\nbig(?y) -> red(?y)\nred(bob)").by_sentence.values()
+    t = translation_match(wrong, gold)
+    assert not t["exact"] and t["matched"] == 1 and t["recall"] == 0.5 and t["written"] == 3
