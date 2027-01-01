@@ -5,9 +5,9 @@
     "dataset_sha256": "8659929a15f72fe77797978102f1b19d0dfc3721afd874aba1bf1f07942dad83",
     "n_items": 24990,
     "seed": 0,
-    "git_sha": "8411363",
+    "git_sha": "f72c712",
     "git_dirty": false,
-    "timestamp_utc": "2027-01-01T13:18:19.694827+00:00",
+    "timestamp_utc": "2027-01-01T23:39:38.303855+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.17.0-1014-nvidia-aarch64-with-glibc2.39",
     "provider": "",
@@ -337,7 +337,7 @@
           "n": 200
         },
         "proofwriter/CWA/depth-5|1": {
-          "correct": 0,
+          "correct": 1,
           "n": 200
         },
         "proofwriter/CWA/depth-5|2": {
@@ -369,7 +369,7 @@
           "n": 200
         },
         "proofwriter/OWA/NatLang|2": {
-          "correct": 1,
+          "correct": 0,
           "n": 200
         },
         "proofwriter/OWA/NatLang|3": {
@@ -385,7 +385,7 @@
           "n": 13
         },
         "proofwriter/OWA/depth-5|0": {
-          "correct": 2,
+          "correct": 1,
           "n": 200
         },
         "proofwriter/OWA/depth-5|1": {
@@ -438,36 +438,35 @@
         }
       },
       "twin_pairs_both_right": "0/1000",
-      "mean_completion_tokens": 399.3957249070632,
-      "mean_seconds": 8.703519144981412,
+      "mean_completion_tokens": 398.55148698884756,
+      "mean_seconds": 7.814416914498142,
       "translation": {
-        "proofwriter_rows_without_translation": 87,
         "proofwriter/CWA/depth-5": {
           "n": 1215,
           "theory_exact": 0,
           "mean_statement_recall": 0.0,
-          "mean_statement_precision": 0.0,
-          "query_matched": 11,
+          "mean_statement_precision": null,
+          "query_matched": 13,
           "correct_when_exact": "0/0",
-          "correct_when_not_exact": "4/1215"
+          "correct_when_not_exact": "5/1215"
         },
         "proofwriter/OWA/NatLang": {
           "n": 955,
           "theory_exact": 0,
-          "mean_statement_recall": 0.00022999187734246815,
-          "mean_statement_precision": 1.0,
-          "query_matched": 4,
+          "mean_statement_recall": 0.00028510347833447694,
+          "mean_statement_precision": 0.8,
+          "query_matched": 2,
           "correct_when_exact": "0/0",
-          "correct_when_not_exact": "2/955"
+          "correct_when_not_exact": "1/955"
         },
         "proofwriter/OWA/depth-5": {
-          "n": 1123,
+          "n": 1210,
           "theory_exact": 0,
-          "mean_statement_recall": 0.0007296651107871054,
-          "mean_statement_precision": 0.5714285714285714,
-          "query_matched": 1,
+          "mean_statement_recall": 0.00045011806375442747,
+          "mean_statement_precision": 0.2380952380952381,
+          "query_matched": 3,
           "correct_when_exact": "0/0",
-          "correct_when_not_exact": "5/1123"
+          "correct_when_not_exact": "4/1210"
         }
       }
     },
@@ -567,15 +566,15 @@
         "arm_b": "llm_parse",
         "n": 955,
         "mean_a": 0.44712041884816756,
-        "mean_b": 0.0020942408376963353,
-        "delta": -0.44502617801047123,
-        "ci_low": -0.47643979057591623,
-        "ci_high": -0.41361256544502617,
+        "mean_b": 0.0010471204188481676,
+        "delta": -0.44607329842931936,
+        "ci_low": -0.4774869109947644,
+        "ci_high": -0.41465968586387436,
         "ci_excludes_zero": true,
-        "p_value": 2.308244654446434e-128,
+        "p_value": 1.154122327223217e-128,
         "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
       },
-      "mcnemar_p": 2.308244654446434e-128
+      "mcnemar_p": 1.154122327223217e-128
     },
     "arm4b_vs_arm2_natlang_owa_depth3plus": {
       "n": 355,
