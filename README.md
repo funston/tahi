@@ -95,11 +95,15 @@ schedule. This route is frozen while the design above is tested.
 - `implementations/`
  First-party reference world models built on top of the core package.
 - `examples/`
- Runnable demos.
+ Demos. Two are checked; see Quick Start.
+- `benchmarks/`
+ Pre-registrations, benchmark scripts and results files.
+- `tests/`
+ The test suite.
 - `docs/`
  Public documentation.
 - `whitepaper/`
- An earlier whitepaper draft. The current paper is linked at the top.
+ An earlier whitepaper draft. The PDF in it is damaged and opens blank; the current paper is linked at the top.
 
 Repository rule:
 
@@ -108,46 +112,61 @@ Repository rule:
 
 ## Quick Start
 
-Install the core package in editable mode:
+Install the core package with the retrieval extras, plus the two packages the tests import:
 
 ```bash
-pip install -e .
+pip install -e ".[ann,dev]" rdflib kuzu
 ```
 
-Run the smallest end-to-end demo:
+Build, save and reload a versioned world model:
 
 ```bash
-PYTHONPATH=src python examples/hello_world_coprocessor_demo.py
+PYTHONPATH=src python examples/world_model_store_demo.py
 ```
 
-Run a knowledge-heavy demo:
+Trace the TahiRetro chunked-retrieval mechanics (runs on CPU, no language model needed):
 
 ```bash
-PYTHONPATH=src python examples/bio_biomarker_demo.py --mode biomarker --case-id demo_her2_breast
+PYTHONPATH=src python examples/tahiretro_chunked_demo.py
 ```
 
-Run a constrained scientific demo:
+Run the tests:
 
 ```bash
-PYTHONPATH=src python examples/mass_spec_demo.py --mode spectrum --case-id demo_glucose_sodium
+pytest -q
 ```
+
+On `main` this gives 759 passed, 9 skipped and 4 failed. The 4 failures are all in
+`tests/test_owl_ontology.py`, which needs `data/ontologies/enterprise_rag.ttl`, a file that
+is not in the repository.
+
+**Known broken.** Many scripts in `examples/` predate the 0.1.0 cleanup and fail on import,
+because they use names the package no longer exports or implementations that were removed
+(`hello_world_coprocessor_demo.py`, `bio_biomarker_demo.py`, `mass_spec_demo.py`,
+`sql_demo.py`, `knowledge_attention_demo.py`, `compare_with_without_tahi.py`,
+`biomedical_coprocessor_demo.py`, and others). Only the two demos above are checked.
 
 ## Documentation
 
-- [Results and honest assessment](POC.md)
-- [TahiRetro spec](docs/TAHIRETRO_SPEC.md)
+- [Website](https://kumulabs.web.app/tahi/): the design, with diagrams
+- [The paper](https://claude.ai/artifact/F5Gw2D6crHfgAAhUrahXkT): Section 10 is the proposal this repository builds
+- [Results and honest assessment](POC.md): what the earlier benchmarks did and did not show
 - [Evaluation conventions](docs/EVAL_CONVENTIONS.md)
 - [Related work](docs/RELATED_WORK.md)
+- [TahiRetro spec](docs/TAHIRETRO_SPEC.md): the earlier direction
+- Pre-registrations: `benchmarks/PREREGISTRATION_*.md`. Each is written before its run.
 
 ## Reference Implementations
 
-- `implementations/bio`
- Biomarker interpretation, target profiling, and evidence-record ingestion.
-- `implementations/mass_spec`
- Peak interpretation, analyte/adduct reasoning, and a strong counterexample to plain RAG in a scientific domain.
- Isolated SQL benchmark implementation.
-- `implementations/spider`
- Isolated benchmark and stress-test implementation.
+World models and evaluation adapters built on the core package, under `implementations/`:
+
+- `enterprise_rag`: adapter for EnterpriseRAG-Bench (pre-registration and results in `benchmarks/`)
+- `wikipedia`: multi-hop question answering over a small Wikipedia graph
+- `hotpotqa`, `musique`: multi-hop evaluation adapters
+- `frames`: factuality evaluation adapter
+
+These belong to the prompt-level path. Most need a dataset passed on the command line, and
+none is part of the three-part design yet.
 
 ## What runs today
 
