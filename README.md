@@ -58,9 +58,10 @@ This is a design with some parts built. Nothing has been trained end to end.
 | Graph memory (`WorldModel`, versioned store, retrieval by vector seed and typed edges) | Built, on `main` |
 | Runtime pipeline and prompt integration (`TahiRuntime`) | Built, on `main`. Its planner and simulator are heuristic. |
 | Rule mining from the graph | Built, in review: [PR 1](https://github.com/funston/tahi/pull/1) |
-| Exact reasoner that returns a checkable proof (`tahi.coprocessor`) | Built, in review: [PR 2](https://github.com/funston/tahi/pull/2) |
-| Shared interface | Not built |
-| Trainable reasoning, and training from question and answer pairs | Not built |
+| Exact reasoner that returns a checkable proof (`tahi.coprocessor`) | Built, in review: [PR 2](https://github.com/funston/tahi/pull/2). Both pre-registered gates of the five-arm test passed. |
+| Open interface for memory and reasoning (draft, see below) | Level 1 built, in review: [PR 4](https://github.com/funston/tahi/pull/4). Level 2 not built. |
+| Shared interface, and a relation-choosing head trained from question and answer pairs | First version built and tested on MetaQA, on branch `claude/shared-interface`. Not compared with a fine-tuned language model yet. |
+| Trainable rule weights, starting from mined rules | Not built |
 
 Two milestones come first, each with its criteria committed before any run:
 
@@ -74,6 +75,46 @@ Two milestones come first, each with its criteria committed before any run:
 Open problems in the design itself: the parser that writes memory is still written by hand;
 negation, numbers and quantifiers need more than entities and relations; and a weight on
 every entity grows with the store, so a sparse weighting will be needed at scale.
+
+## An open interface for memory and reasoning (draft)
+
+The shared interface above is how tahi's own parts meet. This is a different thing: a way
+for any model or agent to use a memory and a reasoner from outside, through plain tool
+calls. It is a draft (`v0alpha1`), not a standard, and the messages will change. Earlier
+work already steers a model with a solver or a knowledge base; what this adds is one set of
+messages for memory, reasoning and proofs together.
+
+The messages are protobuf, in `proto/ori/v0alpha1/reasoning.proto`. tahi is the first
+implementation, served over MCP ([PR 4](https://github.com/funston/tahi/pull/4)).
+
+| Call | What it does |
+| --- | --- |
+| `Store` | Keep records as text, as logic, or both, each with where it came from |
+| `Recall` | Return stored records by text or by a fact pattern. It does not infer. |
+| `Forget` | Remove records and every earlier version that held them |
+| `Load`, `Edit` | Load a whole theory, or change one. Each change is a new version. |
+| `Solve` | Answer a question: true or false with a proof, or unknown with a reason |
+| `Verify` | Check a proof step by step, and name the facts and rules in it that a model translated, that were mined, or that were assumed |
+
+Four rules hold for every implementation:
+
+1. A true or false answer carries a proof. An unknown answer carries a reason.
+2. A change makes a new version, and a proof names the version it is about.
+3. Nothing is dropped silently. Every rejected fact or rule is listed.
+4. A valid proof means "follows from these facts", not "is true".
+
+A memory and a theory are one store, so what is stored can be reasoned over at once.
+
+There are two levels. Level 1, above, is built: a model calls memory and the reasoner as
+tools. Level 2 is not built: while a model writes, the reasoner limits each factual claim to
+what it can prove, and the claim comes with its proof. A test of the first step toward it
+(allowing only tahi's syntax while the model writes logic) is pre-registered in
+[PR 3](https://github.com/funston/tahi/pull/3) and has not been run.
+
+```bash
+pip install -e ".[interface]"            # on the PR 4 branch
+python -m tahi.interface.mcp_server      # MCP over stdio
+```
 
 ## Earlier direction: TahiRetro (frozen)
 
