@@ -107,9 +107,10 @@ A memory and a theory are one store, so what is stored can be reasoned over at o
 
 There are two levels. Level 1, above, is built: a model calls memory and the reasoner as
 tools. Level 2 is not built: while a model writes, the reasoner limits each factual claim to
-what it can prove, and the claim comes with its proof. A test of the first step toward it
-(allowing only tahi's syntax while the model writes logic) is pre-registered in
-[PR 3](https://github.com/funston/tahi/pull/3) and has not been run.
+what it can prove, and the claim comes with its proof. A pre-registered test of a simpler
+form of it (allowing only tahi's syntax while the model writes logic,
+[PR 3](https://github.com/funston/tahi/pull/3)) failed its pass mark: the 14B model
+translated worse with the syntax enforced than without. So that mode is left out.
 
 ```bash
 pip install -e ".[interface]"            # on the PR 4 branch
