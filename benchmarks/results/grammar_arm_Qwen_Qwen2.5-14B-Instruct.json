@@ -1,0 +1,205 @@
+{
+  "manifest": {
+    "benchmark": "grammar_arm",
+    "dataset": "proofwriter-natlang-train-dev",
+    "dataset_sha256": "dab0cd1794fe2378ad6f5d457f80c22d703a6de50f0667b98359a27c28743b5e",
+    "n_items": 1200,
+    "seed": 0,
+    "git_sha": "2bb55bb",
+    "git_dirty": false,
+    "timestamp_utc": "2027-01-02T08:38:28.138788+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1014-nvidia-aarch64-with-glibc2.39",
+    "provider": "",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "judge_model": "",
+    "encoder": "",
+    "encoder_is_fallback": false,
+    "strict_mode": true,
+    "wall_clock_s": 0.0,
+    "llm_usage": {},
+    "notes": ""
+  },
+  "gate": {
+    "beats_llm_parse_all": false,
+    "beats_llm_parse_provable": false,
+    "pass": false
+  },
+  "accuracy": {
+    "all": {
+      "cot": 0.4683333333333333,
+      "llm_parse": 0.4841666666666667,
+      "llm_parse_grammar": 0.4241666666666667,
+      "llm_parse_strict": 0.4525,
+      "always_unknown": 0.3333333333333333
+    },
+    "provable": {
+      "cot": 0.2225,
+      "llm_parse": 0.2525,
+      "llm_parse_grammar": 0.15,
+      "llm_parse_strict": 0.20375,
+      "always_unknown": 0.0
+    }
+  },
+  "tests": {
+    "grammar_vs_llm_parse|all": {
+      "n": 1200,
+      "arm_a": "llm_parse",
+      "arm_b": "llm_parse_grammar",
+      "mean_a": 0.4841666666666667,
+      "mean_b": 0.4241666666666667,
+      "delta": -0.06,
+      "ci_low": -0.08166666666666667,
+      "ci_high": -0.03916666666666667,
+      "ci_excludes_zero": true,
+      "p_value": 5.751203483933347e-08,
+      "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+    },
+    "grammar_vs_cot|all": {
+      "n": 1200,
+      "arm_a": "cot",
+      "arm_b": "llm_parse_grammar",
+      "mean_a": 0.4683333333333333,
+      "mean_b": 0.4241666666666667,
+      "delta": -0.04416666666666667,
+      "ci_low": -0.06916666666666667,
+      "ci_high": -0.019166666666666665,
+      "ci_excludes_zero": true,
+      "p_value": 0.0006617102716424379,
+      "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+    },
+    "grammar_vs_llm_parse_strict|all": {
+      "n": 1200,
+      "arm_a": "llm_parse_strict",
+      "arm_b": "llm_parse_grammar",
+      "mean_a": 0.4525,
+      "mean_b": 0.4241666666666667,
+      "delta": -0.028333333333333332,
+      "ci_low": -0.049166666666666664,
+      "ci_high": -0.0075,
+      "ci_excludes_zero": true,
+      "p_value": 0.009309685871403356,
+      "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+    },
+    "grammar_vs_llm_parse|provable": {
+      "n": 800,
+      "arm_a": "llm_parse",
+      "arm_b": "llm_parse_grammar",
+      "mean_a": 0.2525,
+      "mean_b": 0.15,
+      "delta": -0.1025,
+      "ci_low": -0.1325,
+      "ci_high": -0.0725,
+      "ci_excludes_zero": true,
+      "p_value": 4.198185799467499e-11,
+      "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+    },
+    "grammar_vs_cot|provable": {
+      "n": 800,
+      "arm_a": "cot",
+      "arm_b": "llm_parse_grammar",
+      "mean_a": 0.2225,
+      "mean_b": 0.15,
+      "delta": -0.0725,
+      "ci_low": -0.1075,
+      "ci_high": -0.0375,
+      "ci_excludes_zero": true,
+      "p_value": 7.00720785562718e-05,
+      "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+    },
+    "grammar_vs_llm_parse_strict|provable": {
+      "n": 800,
+      "arm_a": "llm_parse_strict",
+      "arm_b": "llm_parse_grammar",
+      "mean_a": 0.20375,
+      "mean_b": 0.15,
+      "delta": -0.05375,
+      "ci_low": -0.0825,
+      "ci_high": -0.02625,
+      "ci_excludes_zero": true,
+      "p_value": 0.0003681755862841949,
+      "test": "paired bootstrap (10000 resamples, seed=0) + McNemar exact"
+    }
+  },
+  "by_depth": {
+    "cot": {
+      "0": "210/300",
+      "1": "139/300",
+      "2": "109/300",
+      "3": "104/300"
+    },
+    "llm_parse": {
+      "0": "188/300",
+      "1": "154/300",
+      "2": "125/300",
+      "3": "114/300"
+    },
+    "llm_parse_grammar": {
+      "0": "150/300",
+      "1": "133/300",
+      "2": "116/300",
+      "3": "110/300"
+    }
+  },
+  "output": {
+    "cot": {
+      "hit_token_limit": 0,
+      "answered_unknown": 1001,
+      "no_answer": 0
+    },
+    "llm_parse": {
+      "hit_token_limit": 0,
+      "answered_unknown": 947,
+      "no_answer": 14,
+      "with_unreadable_line": 805
+    },
+    "llm_parse_grammar": {
+      "hit_token_limit": 2,
+      "answered_unknown": 1055,
+      "no_answer": 2,
+      "with_unreadable_line": 66
+    }
+  },
+  "translation": {
+    "llm_parse": {
+      "proofwriter/OWA/NatLang-dev": {
+        "n": 136,
+        "theory_exact": 1,
+        "mean_statement_recall": 0.4594700304210753,
+        "mean_statement_precision": 0.6905393713818694,
+        "query_matched": 130,
+        "correct_when_exact": "1/1",
+        "correct_when_not_exact": "70/135"
+      },
+      "proofwriter/OWA/NatLang-train": {
+        "n": 1064,
+        "theory_exact": 8,
+        "mean_statement_recall": 0.4551338193992382,
+        "mean_statement_precision": 0.6780746933503589,
+        "query_matched": 972,
+        "correct_when_exact": "8/8",
+        "correct_when_not_exact": "502/1056"
+      }
+    },
+    "llm_parse_grammar": {
+      "proofwriter/OWA/NatLang-dev": {
+        "n": 136,
+        "theory_exact": 0,
+        "mean_statement_recall": 0.3976011271580157,
+        "mean_statement_precision": 0.5199996124129423,
+        "query_matched": 129,
+        "correct_when_exact": "0/0",
+        "correct_when_not_exact": "66/136"
+      },
+      "proofwriter/OWA/NatLang-train": {
+        "n": 1064,
+        "theory_exact": 1,
+        "mean_statement_recall": 0.3310868343634324,
+        "mean_statement_precision": 0.4539409168705176,
+        "query_matched": 980,
+        "correct_when_exact": "1/1",
+        "correct_when_not_exact": "442/1063"
+      }
+    }
+  }
+}
