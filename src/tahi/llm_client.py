@@ -118,9 +118,14 @@ class LLMClient:
             self._clients[key] = anthropic.Anthropic(api_key=self.api_key)
         return self._clients[key]
 
-    def complete(self, prompt: str, system: str | None = None) -> LLMResponse:
+    def complete(self, prompt: str, system: str | None = None,
+                 extra_body: dict[str, Any] | None = None) -> LLMResponse:
+        """``extra_body`` is passed to the server as is. Only vLLM takes it, because
+        another provider would ignore it without an error."""
+        if extra_body and self.provider != "vllm":
+            raise ValueError(f"extra_body needs provider 'vllm', not {self.provider!r}")
         if self.provider in ("vllm", "kimi"):
-            return self._openai_complete(prompt, system)
+            return self._openai_complete(prompt, system, extra_body)
         if not self.api_key and self.provider in ("openai", "anthropic"):
             return self._fallback_complete(prompt, system)
         if self.provider == "openai":
@@ -131,7 +136,8 @@ class LLMClient:
             return self._ollama_complete(prompt, system)
         return self._fallback_complete(prompt, system)
 
-    def _openai_complete(self, prompt: str, system: str | None = None) -> LLMResponse:
+    def _openai_complete(self, prompt: str, system: str | None = None,
+                         extra_body: dict[str, Any] | None = None) -> LLMResponse:
         messages: list[dict[str, str]] = []
         if system:
             messages.append({"role": "system", "content": system})
@@ -141,6 +147,7 @@ class LLMClient:
             messages=messages,
             temperature=self.temperature,
             max_tokens=self.max_tokens,
+            **({"extra_body": extra_body} if extra_body else {}),
         )
         prompt_tokens = resp.usage.prompt_tokens if resp.usage else 0
         completion_tokens = resp.usage.completion_tokens if resp.usage else 0
