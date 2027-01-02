@@ -228,7 +228,7 @@ class DescribeRequest(_message.Message):
     def __init__(self) -> None: ...
 
 class Capabilities(_message.Message):
-    __slots__ = ("name", "version", "worlds", "max_arity", "negation", "variable_queries", "steering")
+    __slots__ = ("name", "version", "worlds", "max_arity", "negation", "variable_queries", "steering", "memory")
     NAME_FIELD_NUMBER: _ClassVar[int]
     VERSION_FIELD_NUMBER: _ClassVar[int]
     WORLDS_FIELD_NUMBER: _ClassVar[int]
@@ -236,6 +236,7 @@ class Capabilities(_message.Message):
     NEGATION_FIELD_NUMBER: _ClassVar[int]
     VARIABLE_QUERIES_FIELD_NUMBER: _ClassVar[int]
     STEERING_FIELD_NUMBER: _ClassVar[int]
+    MEMORY_FIELD_NUMBER: _ClassVar[int]
     name: str
     version: str
     worlds: _containers.RepeatedScalarFieldContainer[World]
@@ -243,7 +244,8 @@ class Capabilities(_message.Message):
     negation: bool
     variable_queries: bool
     steering: bool
-    def __init__(self, name: _Optional[str] = ..., version: _Optional[str] = ..., worlds: _Optional[_Iterable[_Union[World, str]]] = ..., max_arity: _Optional[int] = ..., negation: _Optional[bool] = ..., variable_queries: _Optional[bool] = ..., steering: _Optional[bool] = ...) -> None: ...
+    memory: bool
+    def __init__(self, name: _Optional[str] = ..., version: _Optional[str] = ..., worlds: _Optional[_Iterable[_Union[World, str]]] = ..., max_arity: _Optional[int] = ..., negation: _Optional[bool] = ..., variable_queries: _Optional[bool] = ..., steering: _Optional[bool] = ..., memory: _Optional[bool] = ...) -> None: ...
 
 class LoadRequest(_message.Message):
     __slots__ = ("theory",)
@@ -322,6 +324,86 @@ class Verdict(_message.Message):
     problems: _containers.RepeatedScalarFieldContainer[str]
     weakest_sources: _containers.RepeatedScalarFieldContainer[str]
     def __init__(self, ok: _Optional[bool] = ..., problems: _Optional[_Iterable[str]] = ..., weakest_sources: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class Record(_message.Message):
+    __slots__ = ("id", "text", "fact", "rule", "provenance")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    FACT_FIELD_NUMBER: _ClassVar[int]
+    RULE_FIELD_NUMBER: _ClassVar[int]
+    PROVENANCE_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    text: str
+    fact: Fact
+    rule: Rule
+    provenance: Provenance
+    def __init__(self, id: _Optional[str] = ..., text: _Optional[str] = ..., fact: _Optional[_Union[Fact, _Mapping]] = ..., rule: _Optional[_Union[Rule, _Mapping]] = ..., provenance: _Optional[_Union[Provenance, _Mapping]] = ...) -> None: ...
+
+class StoreRequest(_message.Message):
+    __slots__ = ("memory", "world", "records")
+    MEMORY_FIELD_NUMBER: _ClassVar[int]
+    WORLD_FIELD_NUMBER: _ClassVar[int]
+    RECORDS_FIELD_NUMBER: _ClassVar[int]
+    memory: TheoryRef
+    world: World
+    records: _containers.RepeatedCompositeFieldContainer[Record]
+    def __init__(self, memory: _Optional[_Union[TheoryRef, _Mapping]] = ..., world: _Optional[_Union[World, str]] = ..., records: _Optional[_Iterable[_Union[Record, _Mapping]]] = ...) -> None: ...
+
+class StoreResponse(_message.Message):
+    __slots__ = ("memory", "stored", "rejected")
+    MEMORY_FIELD_NUMBER: _ClassVar[int]
+    STORED_FIELD_NUMBER: _ClassVar[int]
+    REJECTED_FIELD_NUMBER: _ClassVar[int]
+    memory: TheoryRef
+    stored: _containers.RepeatedScalarFieldContainer[str]
+    rejected: _containers.RepeatedCompositeFieldContainer[Problem]
+    def __init__(self, memory: _Optional[_Union[TheoryRef, _Mapping]] = ..., stored: _Optional[_Iterable[str]] = ..., rejected: _Optional[_Iterable[_Union[Problem, _Mapping]]] = ...) -> None: ...
+
+class RecallRequest(_message.Message):
+    __slots__ = ("memory", "text", "pattern", "max_records")
+    MEMORY_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    PATTERN_FIELD_NUMBER: _ClassVar[int]
+    MAX_RECORDS_FIELD_NUMBER: _ClassVar[int]
+    memory: TheoryRef
+    text: str
+    pattern: Atom
+    max_records: int
+    def __init__(self, memory: _Optional[_Union[TheoryRef, _Mapping]] = ..., text: _Optional[str] = ..., pattern: _Optional[_Union[Atom, _Mapping]] = ..., max_records: _Optional[int] = ...) -> None: ...
+
+class Recalled(_message.Message):
+    __slots__ = ("record", "score")
+    RECORD_FIELD_NUMBER: _ClassVar[int]
+    SCORE_FIELD_NUMBER: _ClassVar[int]
+    record: Record
+    score: float
+    def __init__(self, record: _Optional[_Union[Record, _Mapping]] = ..., score: _Optional[float] = ...) -> None: ...
+
+class RecallResponse(_message.Message):
+    __slots__ = ("records", "complete")
+    RECORDS_FIELD_NUMBER: _ClassVar[int]
+    COMPLETE_FIELD_NUMBER: _ClassVar[int]
+    records: _containers.RepeatedCompositeFieldContainer[Recalled]
+    complete: bool
+    def __init__(self, records: _Optional[_Iterable[_Union[Recalled, _Mapping]]] = ..., complete: _Optional[bool] = ...) -> None: ...
+
+class ForgetRequest(_message.Message):
+    __slots__ = ("memory", "ids")
+    MEMORY_FIELD_NUMBER: _ClassVar[int]
+    IDS_FIELD_NUMBER: _ClassVar[int]
+    memory: TheoryRef
+    ids: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, memory: _Optional[_Union[TheoryRef, _Mapping]] = ..., ids: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class ForgetResponse(_message.Message):
+    __slots__ = ("memory", "forgotten", "rejected")
+    MEMORY_FIELD_NUMBER: _ClassVar[int]
+    FORGOTTEN_FIELD_NUMBER: _ClassVar[int]
+    REJECTED_FIELD_NUMBER: _ClassVar[int]
+    memory: TheoryRef
+    forgotten: _containers.RepeatedScalarFieldContainer[str]
+    rejected: _containers.RepeatedCompositeFieldContainer[Problem]
+    def __init__(self, memory: _Optional[_Union[TheoryRef, _Mapping]] = ..., forgotten: _Optional[_Iterable[str]] = ..., rejected: _Optional[_Iterable[_Union[Problem, _Mapping]]] = ...) -> None: ...
 
 class AdmissibleRequest(_message.Message):
     __slots__ = ("theory", "mode", "pattern", "limits")

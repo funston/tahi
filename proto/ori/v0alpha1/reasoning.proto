@@ -1,5 +1,5 @@
 // Open Reasoning Interface, DRAFT v0alpha1. Not a standard; fields will change.
-// Level 1 (Reasoner): called as a tool, over MCP or gRPC.
+// Level 1 (Reasoner, Memory): called as tools, over MCP or gRPC.
 // Level 2 (Steering): claim-level calls an engine adapter makes during generation.
 // [tahi] = has a counterpart in tahi.coprocessor today. [new] = proposed here.
 syntax = "proto3";
@@ -157,6 +157,7 @@ message Capabilities {
   bool negation = 5;
   bool variable_queries = 6;
   bool steering = 7;              // also serves level 2
+  bool memory = 8;                // also serves Memory
 }
 message LoadRequest { Theory theory = 1; }
 message Problem { string item_id = 1; string message = 2; }
@@ -178,6 +179,61 @@ message Verdict {
   bool ok = 1;
   repeated string problems = 2;
   repeated string weakest_sources = 3;  // [new] ids of TRANSLATED, MINED or ASSUMED leaves
+}
+
+// ---------- Level 1: memory ----------
+// [new] Added after the first draft. A memory and a theory are one versioned store, so
+// the TheoryRef a Memory call returns can be passed to Solve and Verify. Records with
+// logic are the theory. Records with text only can be recalled but not reasoned over.
+// Recall returns what was stored. It does not infer: that is Solve.
+
+service Memory {
+  rpc Store(StoreRequest) returns (StoreResponse);
+  rpc Recall(RecallRequest) returns (RecallResponse);
+  rpc Forget(ForgetRequest) returns (ForgetResponse);
+}
+
+message Record {
+  string id = 1;                  // empty on Store: the server mints one
+  string text = 2;                // what was said or read, as it was
+  oneof logic {                   // optional; its own id and provenance are ignored
+    Fact fact = 3;
+    Rule rule = 4;
+  }
+  Provenance provenance = 5;
+}
+
+message StoreRequest {
+  TheoryRef memory = 1;           // leave out to start a new memory
+  World world = 2;                // needed only for a new memory
+  repeated Record records = 3;
+}
+message StoreResponse {
+  TheoryRef memory = 1;           // a new version
+  repeated string stored = 2;     // ids, in the order the accepted records were sent
+  repeated Problem rejected = 3;  // never dropped silently
+}
+
+message RecallRequest {
+  TheoryRef memory = 1;
+  string text = 2;                // optional: rank by likeness to this text
+  Atom pattern = 3;               // optional: only stated facts that match
+  uint32 max_records = 4;
+}
+message Recalled { Record record = 1; double score = 2; }
+message RecallResponse {
+  repeated Recalled records = 1;  // best first
+  bool complete = 2;              // false: more records matched than were returned
+}
+
+// Edit keeps earlier versions, so a removed fact can still be read there. Forget does
+// not: every earlier version of the memory is dropped, and a proof that named one can
+// no longer be verified against the server.
+message ForgetRequest { TheoryRef memory = 1; repeated string ids = 2; }
+message ForgetResponse {
+  TheoryRef memory = 1;           // the only version left
+  repeated string forgotten = 2;
+  repeated Problem rejected = 3;  // ids that were not found
 }
 
 // ---------- Level 2: steering generation ----------

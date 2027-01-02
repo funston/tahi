@@ -1,4 +1,4 @@
-"""tahi's reasoner as MCP tools, one per ``Reasoner`` call. DRAFT v0alpha1.
+"""tahi's reasoner and memory as MCP tools, one per call. DRAFT v0alpha1.
 
     python -m tahi.interface.mcp_server        # stdio
 
@@ -53,6 +53,24 @@ def solve(request: dict[str, Any]) -> dict[str, Any]:
 def verify(request: dict[str, Any]) -> dict[str, Any]:
     """Check a proof step by step (VerifyRequest) and name its weakest sources."""
     return _call(reasoner.verify, pb.VerifyRequest, request)
+
+
+@mcp.tool()
+def store(request: dict[str, Any]) -> dict[str, Any]:
+    """Store records, as text, logic or both (StoreRequest). Returns a new version's TheoryRef."""
+    return _call(reasoner.store, pb.StoreRequest, request)
+
+
+@mcp.tool()
+def recall(request: dict[str, Any]) -> dict[str, Any]:
+    """Recall stored records by text, by a fact pattern, or both (RecallRequest). No inference."""
+    return _call(reasoner.recall, pb.RecallRequest, request)
+
+
+@mcp.tool()
+def forget(request: dict[str, Any]) -> dict[str, Any]:
+    """Forget records and drop every earlier version of the memory (ForgetRequest)."""
+    return _call(reasoner.forget, pb.ForgetRequest, request)
 
 
 if __name__ == "__main__":

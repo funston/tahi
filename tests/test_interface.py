@@ -324,3 +324,56 @@ def test_mcp_client_can_load_solve_verify_and_edit_over_stdio():
             assert answer["status"] == "UNKNOWN" and answer["unknownReason"] == "NOT_ENTAILED"
 
     asyncio.run(session())
+
+
+def test_memory_store_recall_forget_and_reasoning_share_one_store():
+    reasoner = Reasoner()
+    assert reasoner.describe().memory
+    assert reasoner.store(pb.StoreRequest(records=[pb.Record(text="hi")])).rejected  # no world
+    first = reasoner.store(pb.StoreRequest(world=pb.OPEN, records=[
+        pb.Record(id="m1", text="Tom is a cat.", fact=fact("", "cat(tom)"),
+                  provenance=pb.Provenance(origin=pb.Provenance.TRANSLATED, produced_by="qwen")),
+        pb.Record(id="m2", text="Cats are animals.", rule=rule("", "cat(?x) -> animal(?x)")),
+        pb.Record(text="Tom was adopted in March."),          # text only, id minted
+        pb.Record(id="m1", text="again"), pb.Record(id="m5"),  # id in use; nothing to store
+        pb.Record(id="m6", fact=fact("", "cat(?x)")),          # not a fact
+    ]))
+    assert list(first.stored[:2]) == ["m1", "m2"] and len(first.stored) == 3
+    note = first.stored[2]
+    assert [p.item_id for p in first.rejected] == ["m1", "m5", "m6"]
+
+    # The memory is a theory: Solve reasons over it and Verify names the translated fact.
+    answer = ask(reasoner, first.memory, "animal(tom)").answers[0]
+    assert answer.status == pb.TRUE
+    assert list(reasoner.verify(pb.VerifyRequest(proof=answer.proof)).weakest_sources) == ["m1"]
+
+    def recall(ref, **kw):
+        return reasoner.recall(pb.RecallRequest(memory=ref, **kw))
+
+    by_text = recall(first.memory, text="when was Tom adopted?")
+    assert by_text.records[0].record.id == note and by_text.complete
+    assert by_text.records[0].score > by_text.records[1].score
+    by_pattern = recall(first.memory, pattern=atom_to_pb(A("cat(?who)")))
+    assert [r.record.id for r in by_pattern.records] == ["m1"]
+    assert by_pattern.records[0].record.provenance.produced_by == "qwen"
+    # Recall does not infer: animal(tom) follows but was never stored.
+    assert not recall(first.memory, pattern=atom_to_pb(A("animal(?who)"))).records
+    everything = recall(first.memory, max_records=2)
+    assert len(everything.records) == 2 and not everything.complete
+
+    second = reasoner.store(pb.StoreRequest(memory=first.memory, records=[
+        pb.Record(id="m7", text="Rex is a cat.", fact=fact("", "cat(rex)"))]))
+    assert second.memory.version == 2 and second.memory.content_hash != first.memory.content_hash
+    assert len(recall(first.memory).records) == 3  # a Store keeps the earlier version
+
+    left = reasoner.forget(pb.ForgetRequest(memory=second.memory, ids=["m1", note, "nope"]))
+    assert list(left.forgotten) == ["m1", note] and [p.item_id for p in left.rejected] == ["nope"]
+    assert left.memory.version == 3
+    assert [r.record.id for r in recall(left.memory).records] == ["m2", "m7"]
+    assert ask(reasoner, left.memory, "animal(tom)").answers[0].status == pb.UNKNOWN
+    # Forgetting drops the earlier versions too, and proofs that named them.
+    for old in (first.memory, second.memory):
+        with pytest.raises(service.UnknownTheory):
+            recall(old)
+    assert not reasoner.verify(pb.VerifyRequest(proof=answer.proof)).ok
+    assert reasoner.forget(pb.ForgetRequest(memory=left.memory, ids=["nope"])).memory == left.memory
