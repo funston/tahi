@@ -25,6 +25,10 @@ ann = [
 dev = [
  "pytest>=8.0",
 ]
+interface = [
+ "protobuf>=7.35.1",
+ "mcp>=2.0",
+]
 
 [tool.setuptools]
 package-dir = {"" = "src"}

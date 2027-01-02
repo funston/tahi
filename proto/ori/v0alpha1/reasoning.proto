@@ -1,0 +1,281 @@
+// Open Reasoning Interface, DRAFT v0alpha1. Not a standard; fields will change.
+// Level 1 (Reasoner, Memory): called as tools, over MCP or gRPC.
+// Level 2 (Steering): claim-level calls an engine adapter makes during generation.
+// [tahi] = has a counterpart in tahi.coprocessor today. [new] = proposed here.
+syntax = "proto3";
+package ori.v0alpha1;
+
+// ---------- Shared types ----------
+
+message Term {
+  oneof kind {
+    string constant = 1;   // [tahi]
+    string variable = 2;   // [tahi] written ?x there
+  }
+}
+
+message Atom {             // [tahi] Atom
+  string predicate = 1;
+  repeated Term args = 2;  // tahi accepts one or two
+  bool negated = 3;
+}
+
+// [new] The names and types a theory allows. tahi does not type its terms yet.
+message Signature {
+  message Predicate {
+    string name = 1;
+    repeated string arg_types = 2;
+    string gloss = 3;              // plain-language meaning, shown to the model
+  }
+  message Constant {
+    string name = 1;
+    string type = 2;
+    repeated string aliases = 3;   // [tahi] WorkingState.bindings maps mentions
+  }
+  repeated Predicate predicates = 1;
+  repeated Constant constants = 2;
+}
+
+// [new] Where a fact or rule came from. tahi keeps only the source sentence.
+message Provenance {
+  enum Origin {
+    ORIGIN_UNSPECIFIED = 0;
+    STATED = 1;       // entered by a person or read from a database
+    TRANSLATED = 2;   // a model turned text into logic; may be mistranslated
+    MINED = 3;        // learned from data; may have exceptions
+    ASSUMED = 4;      // added for a what-if question
+  }
+  Origin origin = 1;
+  string source_uri = 2;
+  string quote = 3;           // the sentence it came from
+  string produced_by = 4;     // model, miner or person
+  uint64 support = 5;         // MINED: predictions that held
+  uint64 predictions = 6;     // MINED: predictions made
+}
+
+message Fact {
+  string id = 1;
+  Atom atom = 2;              // must be ground
+  Provenance provenance = 3;
+}
+
+message Rule {                // [tahi] Rule: body -> head
+  string id = 1;
+  Atom head = 2;
+  repeated Atom body = 3;     // every head variable must appear here
+  Provenance provenance = 4;
+}
+
+enum World {
+  WORLD_UNSPECIFIED = 0;
+  OPEN = 1;                   // [tahi] what is not derivable is unknown
+  CLOSED = 2;                 // [tahi] what is not derivable is false
+}
+
+message Theory {              // [tahi] Theory
+  World world = 1;
+  repeated Fact facts = 2;
+  repeated Rule rules = 3;
+  Signature signature = 4;
+}
+
+// A handle the server mints and the caller passes back. A changed theory gets a
+// new version, so an old answer can never be mistaken for a current one.
+message TheoryRef {
+  string theory_id = 1;       // [tahi] request_id
+  uint64 version = 2;         // [tahi] WorkingState.version
+  string content_hash = 3;    // [new]
+}
+
+message Binding {             // [tahi] Proof.theta
+  string variable = 1;
+  string constant = 2;
+}
+
+// One step. Steps are listed premises first and refer back by index.
+message ProofStep {
+  Atom conclusion = 1;
+  oneof why {
+    string fact_id = 2;       // [tahi] premise
+    RuleStep rule = 3;        // [tahi] rule
+    Absence absent = 4;       // [tahi] absent, CLOSED world only
+  }
+}
+message RuleStep {
+  string rule_id = 1;
+  repeated Binding bindings = 2;
+  repeated uint32 supports = 3;   // one earlier step per body atom, in order
+}
+message Absence {}
+
+message Proof {
+  TheoryRef theory = 1;
+  repeated ProofStep steps = 2;   // the last step is the conclusion
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  TRUE = 1;                   // [tahi]
+  FALSE = 2;                  // [tahi] the negation was proved
+  UNKNOWN = 3;                // [tahi]
+}
+
+// [new] tahi returns Unknown with no reason.
+enum UnknownReason {
+  UNKNOWN_REASON_UNSPECIFIED = 0;
+  NOT_ENTAILED = 1;           // search finished; neither it nor its negation follows
+  LIMIT_REACHED = 2;          // search stopped early; the answer may exist
+  OUT_OF_VOCABULARY = 3;      // a name is not in the signature
+  UNSUPPORTED = 4;            // outside the logic this reasoner handles
+}
+
+message Answer {              // [tahi] Answer
+  Atom query = 1;             // with variables filled in
+  Status status = 2;
+  UnknownReason unknown_reason = 3;   // set only when UNKNOWN
+  Proof proof = 4;                    // required when TRUE or FALSE
+  repeated Binding bindings = 5;      // [new] tahi answers ground queries only
+  bool contradiction = 6;             // [tahi] the theory also proves the opposite
+}
+
+// ---------- Level 1: tool calls ----------
+
+service Reasoner {
+  rpc Describe(DescribeRequest) returns (Capabilities);   // [new]
+  rpc Load(LoadRequest) returns (LoadResponse);           // [tahi] load
+  rpc Edit(EditRequest) returns (LoadResponse);           // [tahi] edit
+  rpc Solve(SolveRequest) returns (SolveResponse);        // [tahi] search
+  rpc Verify(VerifyRequest) returns (Verdict);            // [tahi] verify
+}
+
+message DescribeRequest {}
+message Capabilities {
+  string name = 1;
+  string version = 2;
+  repeated World worlds = 3;
+  uint32 max_arity = 4;
+  bool negation = 5;
+  bool variable_queries = 6;
+  bool steering = 7;              // also serves level 2
+  bool memory = 8;                // also serves Memory
+}
+message LoadRequest { Theory theory = 1; }
+message Problem { string item_id = 1; string message = 2; }
+message LoadResponse {
+  TheoryRef theory = 1;
+  repeated Problem rejected = 2;  // never dropped silently
+}
+message EditRequest {
+  TheoryRef theory = 1;
+  repeated string remove_ids = 2;
+  repeated Fact add_facts = 3;
+  repeated Rule add_rules = 4;
+}
+message Limits { uint32 max_answers = 1; uint32 max_ms = 2; }
+message SolveRequest { TheoryRef theory = 1; Atom query = 2; Limits limits = 3; }
+message SolveResponse { repeated Answer answers = 1; bool complete = 2; }
+message VerifyRequest { Proof proof = 1; Theory theory = 2; }
+message Verdict {
+  bool ok = 1;
+  repeated string problems = 2;
+  repeated string weakest_sources = 3;  // [new] ids of TRANSLATED, MINED or ASSUMED leaves
+}
+
+// ---------- Level 1: memory ----------
+// [new] Added after the first draft. A memory and a theory are one versioned store, so
+// the TheoryRef a Memory call returns can be passed to Solve and Verify. Records with
+// logic are the theory. Records with text only can be recalled but not reasoned over.
+// Recall returns what was stored. It does not infer: that is Solve.
+
+service Memory {
+  rpc Store(StoreRequest) returns (StoreResponse);
+  rpc Recall(RecallRequest) returns (RecallResponse);
+  rpc Forget(ForgetRequest) returns (ForgetResponse);
+}
+
+message Record {
+  string id = 1;                  // empty on Store: the server mints one
+  string text = 2;                // what was said or read, as it was
+  oneof logic {                   // optional; its own id and provenance are ignored
+    Fact fact = 3;
+    Rule rule = 4;
+  }
+  Provenance provenance = 5;
+}
+
+message StoreRequest {
+  TheoryRef memory = 1;           // leave out to start a new memory
+  World world = 2;                // needed only for a new memory
+  repeated Record records = 3;
+}
+message StoreResponse {
+  TheoryRef memory = 1;           // a new version
+  repeated string stored = 2;     // ids, in the order the accepted records were sent
+  repeated Problem rejected = 3;  // never dropped silently
+}
+
+message RecallRequest {
+  TheoryRef memory = 1;
+  string text = 2;                // optional: rank by likeness to this text
+  Atom pattern = 3;               // optional: only stated facts that match
+  uint32 max_records = 4;
+}
+message Recalled { Record record = 1; double score = 2; }
+message RecallResponse {
+  repeated Recalled records = 1;  // best first
+  bool complete = 2;              // false: more records matched than were returned
+}
+
+// Edit keeps earlier versions, so a removed fact can still be read there. Forget does
+// not: every earlier version of the memory is dropped, and a proof that named one can
+// no longer be verified against the server.
+message ForgetRequest { TheoryRef memory = 1; repeated string ids = 2; }
+message ForgetResponse {
+  TheoryRef memory = 1;           // the only version left
+  repeated string forgotten = 2;
+  repeated Problem rejected = 3;  // ids that were not found
+}
+
+// ---------- Level 2: steering generation ----------
+// Called at the edge of a claim, not for every token. The engine adapter turns
+// the returned texts into token masks with the grammar library it already has.
+
+service Steering {
+  rpc Admissible(AdmissibleRequest) returns (AdmissibleResponse);
+  rpc Commit(CommitRequest) returns (CommitResponse);
+}
+
+enum SteerMode {
+  STEER_MODE_UNSPECIFIED = 0;
+  WRITE = 1;    // well-formed statements that use only names in the signature
+  ASSERT = 2;   // only claims the theory proves, or an explicit unknown
+}
+
+message AdmissibleRequest {
+  TheoryRef theory = 1;
+  SteerMode mode = 2;
+  Atom pattern = 3;           // optional: narrows by predicate or argument
+  Limits limits = 4;
+}
+
+message Choice {
+  string text = 1;            // exactly what the model may write
+  Atom atom = 2;
+  Status status = 3;
+}
+
+message AdmissibleResponse {
+  oneof allowed {
+    ChoiceList choices = 1;   // ASSERT
+    string grammar = 2;       // WRITE: a context-free grammar, in EBNF
+  }
+  bool complete = 3;          // false: some provable claims are missing
+  string abstain_text = 4;    // always allowed, so the model is never stuck
+}
+message ChoiceList { repeated Choice choices = 1; }
+
+message CommitRequest { TheoryRef theory = 1; SteerMode mode = 2; string text = 3; }
+message CommitResponse {
+  Answer answer = 1;          // ASSERT: the claim with its proof
+  LoadResponse loaded = 2;    // WRITE: the statement added, as a new version
+}
